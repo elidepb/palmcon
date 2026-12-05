@@ -45,9 +45,19 @@ npm run dev:piloto
 
 La dirección de un QR se arma así: `{VITE_PUBLIC_BASE_URL}/i/{código}`.
 
-## Supabase
+## Datos
 
-Hace falta una cuenta de Supabase para crear el proyecto del piloto. En el panel del proyecto copia la URL y la clave `anon` a `.env.local`. No uses la clave de servicio en esta app: el navegador solo debe recibir la clave anónima.
+El esquema y la semilla viven en `supabase/`. Hay 12 palmeras de los alrededores de Iquitos, todas en borrador. La distribución salió de Plants of the World Online el 2026-12-05. Las coordenadas son el centro de Iquitos en OpenStreetMap y están marcadas como referencia de desarrollo: no son el GPS de cada palmera.
+
+```bash
+npm run db:verificar
+```
+
+Eso levanta un Postgres desechable, aplica el esquema, repone la semilla dos veces y comprueba que un visitante anónimo no puede leer los borradores.
+
+En el proyecto de Supabase, ejecuta primero `supabase/migrations/20261205120000_esquema_inicial.sql` y después `supabase/seed.sql`. Reponer la semilla borra fichas, individuos y el circuito. No borra los usuarios del equipo. La URL y la clave anónima van en `.env.local`, que no se versiona. No pongas la clave de servicio en esta app.
+
+La semilla no publica ninguna ficha. Sin las claves de Supabase, el navegador muestra el borrador del piloto. Con la base conectada, el visitante solo ve lo que esté publicado.
 
 ## PWA
 
@@ -62,3 +72,5 @@ El build de producción incluye el manifiesto y un service worker que guarda la 
 | `npm run build` | Compila el entorno local |
 | `npm run build:piloto` | Compila el entorno piloto |
 | `npm run preview` | Sirve el último build |
+| `npm run db:verificar` | Comprueba esquema, semilla y el acceso anónimo |
+| `npm run db:semilla` | Vuelve a escribir `supabase/seed.sql` desde la consulta guardada |

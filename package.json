@@ -8,7 +8,9 @@
     "dev:piloto": "vite --mode piloto",
     "build": "tsc --noEmit && vite build",
     "build:piloto": "tsc --noEmit && vite build --mode piloto",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:semilla": "python3 scripts/construir-semilla.py",
+    "db:verificar": "bash scripts/verificar-fase-1.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
