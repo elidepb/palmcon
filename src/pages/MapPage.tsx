@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { t } from "../i18n";
 import { useCircuito } from "../lib/useCircuito";
@@ -7,6 +8,12 @@ import { usePageTitle } from "../lib/usePageTitle";
 export function MapPage() {
   const circuito = useCircuito();
   usePageTitle(t.map.title);
+
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView();
+  }, [circuito]);
   const vistas = circuito.estado === "listo" ? visitasDelCircuito(circuito.paradas, leerVistas()) : [];
 
   return (
@@ -27,7 +34,7 @@ export function MapPage() {
             {circuito.paradas.map((parada) => {
               const vista = vistas.includes(parada.codigo);
               return (
-                <li key={parada.codigo}>
+                <li key={parada.codigo} id={parada.codigo}>
                   <Link to={`/i/${encodeURIComponent(parada.codigo)}`}>
                     <span className="num">{parada.orden}</span>
                     <span>
