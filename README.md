@@ -2,7 +2,7 @@
 
 Aplicación web del circuito piloto: fichas de palmeras, mapa y códigos QR, sin instalación.
 
-La aplicación reserva las rutas del recorrido y ya tiene el modelo de datos del piloto. El mapa, el panel y la encuesta todavía son el lugar donde van a vivir esas pantallas. Las fichas de la semilla están en borrador y no se muestran al visitante.
+El inicio explica cómo recorrer el circuito. Comenzar abre las paradas en orden, Especies permite buscar por nombre si el QR no se lee, y cada código abre su ficha. El mapa de pines, el panel y la encuesta siguen en etapas posteriores. Sin una base conectada se muestra el borrador del piloto; con Supabase, solo las fichas publicadas.
 
 ## Requisitos
 
@@ -57,7 +57,7 @@ Eso levanta un Postgres desechable, aplica el esquema, repone la semilla dos vec
 
 En el proyecto de Supabase, ejecuta primero `supabase/migrations/20261205120000_esquema_inicial.sql` y después `supabase/seed.sql`. Reponer la semilla borra fichas, individuos y el circuito. No borra los usuarios del equipo. La URL y la clave anónima van en `.env.local`, que no se versiona. No pongas la clave de servicio en esta app.
 
-La app pública sigue mostrando la ficha en preparación: nada de la semilla está publicado, y sin las claves de Supabase el navegador no consulta la base.
+La semilla no publica ninguna ficha. Sin las claves de Supabase, el navegador muestra el borrador del piloto. Con la base conectada, el visitante solo ve lo que esté publicado.
 
 ## PWA
 

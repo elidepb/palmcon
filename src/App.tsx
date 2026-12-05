@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { t } from "./i18n";
 import { AdminPage } from "./pages/AdminPage";
+import { FinPage } from "./pages/FinPage";
 import { HomePage } from "./pages/HomePage";
 import { IndividualPage } from "./pages/IndividualPage";
 import { MapPage } from "./pages/MapPage";
@@ -18,6 +19,7 @@ const router = createBrowserRouter([
       { path: "mapa", element: <MapPage /> },
       { path: "especies", element: <SpeciesPage /> },
       { path: "i/:codigo", element: <IndividualPage /> },
+      { path: "fin", element: <FinPage /> },
       { path: "encuesta", element: <SurveyPage /> },
       { path: "admin", element: <AdminPage /> },
       {

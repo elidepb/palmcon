@@ -271,6 +271,176 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
+.sheet .progress {
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.search {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.search input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--green);
+  border-radius: 0.85rem;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+}
+
+.stops,
+.seen-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stops li {
+  scroll-margin-top: 1rem;
+}
+
+.stops a.with-thumb {
+  grid-template-columns: 3rem 3rem 1fr;
+}
+
+.thumb {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  background: var(--green);
+}
+
+.photo {
+  margin: 0 0 1.25rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border-radius: 0.85rem;
+  background: var(--green);
+}
+
+.photo figcaption,
+.binomial {
+  color: var(--ink);
+}
+
+.photo figcaption {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+}
+
+.binomial {
+  font-size: 1.25rem;
+}
+
+.binomial i {
+  font-style: italic;
+}
+
+.ficha-sections {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.ficha-sections details {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 0.35rem 1rem 0.85rem;
+}
+
+.ficha-sections summary {
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ficha-sections details p {
+  margin-top: 0.35rem;
+}
+
+.countries,
+.uses {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+
+.uses strong {
+  display: block;
+  color: var(--green);
+}
+
+.stops a {
+  min-height: 3rem;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.85rem;
+  text-decoration: none;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+}
+
+.stops strong,
+.seen-list li {
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.latin {
+  display: block;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.stop-code,
+.seen,
+.hint {
+  display: block;
+}
+
+.stop-code {
+  color: var(--ink-soft);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+}
+
+.seen {
+  margin-top: 0.2rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.hint {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.seen-list li {
+  padding-bottom: 0.35rem;
+}
+
 .foot {
   padding: 0 1rem 1.5rem;
   color: var(--ink-soft);
