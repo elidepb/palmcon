@@ -29,14 +29,48 @@ export type ContenidoFicha = {
 };
 
 export type Parada = {
+  /** Identificador del individuo en la base. No existe en el borrador local. */
+  individuoId?: string;
   orden: number;
   codigo: string;
   nombreComun: string;
   otrosNombres: string[];
   nombreCientifico: string;
   indicacion: string;
+  /** Posición del individuo. Falta si el equipo todavía no la registró. */
+  lat?: number;
+  lon?: number;
+  /** Precisión del GPS en metros. Vacía si no se midió. */
+  precisionM?: number;
+  /** Coordenada de desarrollo: no es la posición real de la planta. */
+  coordenadaPlaceholder?: boolean;
   ficha?: ContenidoFicha;
 };
+
+/** Con precisión peor que esto (o sin medir) la tarjeta muestra la indicación escrita. */
+export const PRECISION_MAXIMA_M = 15;
+
+export function tienePosicion(parada: Parada): parada is Parada & { lat: number; lon: number } {
+  return Number.isFinite(parada.lat) && Number.isFinite(parada.lon);
+}
+
+export function necesitaIndicacion(parada: Parada) {
+  return (
+    parada.coordenadaPlaceholder === true ||
+    parada.precisionM === undefined ||
+    parada.precisionM > PRECISION_MAXIMA_M
+  );
+}
+
+/** Distancia en metros entre dos puntos (fórmula de Haversine). */
+export function distanciaM(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLon = (b.lon - a.lon) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
+}
 
 export type Especie = {
   codigo: string;

@@ -24,7 +24,9 @@ export PGPORT="$PORT"
 export PGUSER="palmcon"
 
 "$PG_BIN/psql" -d postgres -v ON_ERROR_STOP=1 -c "create database palmcon" >/dev/null
-"$PG_BIN/psql" -d palmcon -v ON_ERROR_STOP=1 -f "$ROOT/supabase/migrations/20261205120000_esquema_inicial.sql" >/dev/null
+for migracion in "$ROOT"/supabase/migrations/*.sql; do
+  "$PG_BIN/psql" -d palmcon -v ON_ERROR_STOP=1 -f "$migracion" >/dev/null
+done
 "$PG_BIN/psql" -d palmcon -v ON_ERROR_STOP=1 -f "$ROOT/supabase/seed.sql" >/dev/null
 "$PG_BIN/psql" -d palmcon -v ON_ERROR_STOP=1 -f "$ROOT/supabase/seed.sql" >/dev/null
 "$PG_BIN/psql" -d palmcon -v ON_ERROR_STOP=1 -f "$ROOT/scripts/comprobar-fase-1.sql" >/dev/null

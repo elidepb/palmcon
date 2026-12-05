@@ -441,6 +441,320 @@ h2 {
   padding-bottom: 0.35rem;
 }
 
+.map-page .progress {
+  margin-bottom: 0.75rem;
+}
+
+.map-wrap {
+  position: relative;
+  height: min(62dvh, 32rem);
+  min-height: 18rem;
+  margin: 0 -0.5rem;
+  border: 2px solid var(--green);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* MapLibre pone position: relative en su contenedor, así que el tamaño va explícito. */
+.map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.map-loading {
+  padding: 1rem;
+}
+
+.map-tools {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 22rem;
+  margin-top: 0.85rem;
+}
+
+.map-hint {
+  margin-top: 0.85rem;
+}
+
+.pin {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--cream);
+  font: 700 1.1rem Georgia, Palatino, serif;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+
+.pin.seen {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.pin.seen::after {
+  content: "✓";
+  position: absolute;
+  right: -0.35rem;
+  top: -0.45rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--cream);
+  font: 700 0.75rem system-ui, sans-serif;
+}
+
+.pin.selected {
+  outline: 4px solid var(--ink);
+  outline-offset: 2px;
+  transform: scale(1.12);
+}
+
+.me {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1a73e8;
+  box-shadow: 0 0 0 6px rgb(26 115 232 / 25%);
+}
+
+.stop-card {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding: 1rem;
+  background: var(--cream);
+  border: 2px solid var(--green);
+  border-radius: 0.85rem;
+}
+
+.stop-card-head {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.stop-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.3rem;
+}
+
+.stop-distance {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.stop-card + p,
+.map-hint + p {
+  margin-top: 1rem;
+}
+
+.stop-card .button {
+  margin-top: 0.25rem;
+}
+
+.warning {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f3e3b4;
+  border: 1px solid var(--gold);
+  border-radius: 0.75rem;
+  color: var(--ink);
+}
+
+.plaques {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.plaques li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.85rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+}
+
+.plaque-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 80 / 105;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.plaques strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.plaque-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.plaque-actions .button {
+  flex: 1;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+}
+
+button.button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.button.secondary {
+  border: 0;
+}
+
+button.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.survey {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.survey fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.survey legend,
+.field > span {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.score,
+.choice {
+  position: relative;
+  min-height: 3.5rem;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  border: 2px solid var(--green);
+  border-radius: 0.85rem;
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.score {
+  font: 700 1.5rem Georgia, Palatino, serif;
+}
+
+.score.on,
+.choice.on {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.score input,
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.score:focus-within,
+.choice:focus-within {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.sheet .error {
+  margin-top: 0.5rem;
+  color: #8a1c1c;
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+}
+
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--green);
+  border-radius: 0.85rem;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.privacy {
+  font-size: 1rem;
+}
+
+.survey .actions {
+  margin-top: 0;
+}
+
+.rate-link {
+  margin-top: 1rem;
+}
+
+.sheet .notice {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.85rem;
+  background: #f3e3b4;
+  border: 1px solid var(--gold);
+  border-radius: 0.75rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
 .foot {
   padding: 0 1rem 1.5rem;
   color: var(--ink-soft);

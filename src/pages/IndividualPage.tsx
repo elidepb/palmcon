@@ -4,6 +4,7 @@ import { FichaPublica } from "../components/FichaPublica";
 import { t } from "../i18n";
 import { siguienteParada } from "../lib/paradas";
 import { useCircuito } from "../lib/useCircuito";
+import { registrarEscaneo } from "../lib/eventos";
 import { marcarVista } from "../lib/visitas";
 import { usePageTitle } from "../lib/usePageTitle";
 
@@ -17,7 +18,9 @@ export function IndividualPage() {
   usePageTitle(parada?.nombreComun || code || t.individual.unavailableTitle);
 
   useEffect(() => {
-    if (parada) marcarVista(parada.codigo);
+    if (!parada) return;
+    marcarVista(parada.codigo);
+    registrarEscaneo(parada.individuoId);
   }, [parada]);
 
   if (!parada) {
@@ -56,6 +59,9 @@ export function IndividualPage() {
             {t.individual.end}
           </Link>
         ) : null}
+        <Link className="button secondary" to="/encuesta">
+          {t.survey.rate}
+        </Link>
       </div>
     </article>
   );

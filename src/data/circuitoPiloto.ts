@@ -12,6 +12,9 @@ const FOTO_PRESENTACION = {
   licencia: "Marca de presentación. Sustituir por una foto del equipo antes de publicar.",
 };
 
+const CENTRO_DESARROLLO = { lat: -3.749365, lon: -73.2444145 };
+const PASO_DESARROLLO = 0.00012;
+
 /** Lista de trabajo del piloto, en el orden del circuito. */
 export const circuitoPiloto: Parada[] = [
   parada(1, "PC-001", "aguaje", [], "Mauritia flexuosa", "L.f.", {
@@ -138,6 +141,11 @@ function parada(
     otrosNombres,
     nombreCientifico,
     indicacion: "Indicación pendiente: se escribe al recorrer el vivero.",
+    // Coordenada de desarrollo, la misma de supabase/seed.sql: centro de Iquitos en
+    // OpenStreetMap más un paso pequeño por parada. No es el GPS de la palmera.
+    lat: CENTRO_DESARROLLO.lat + (orden - 1) * PASO_DESARROLLO,
+    lon: CENTRO_DESARROLLO.lon + (orden - 1) * PASO_DESARROLLO,
+    coordenadaPlaceholder: true,
     ficha: {
       autoridad,
       familia: "Arecaceae",

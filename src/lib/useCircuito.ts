@@ -7,7 +7,41 @@ export type Circuito =
   | { estado: "cargando" }
   | { estado: "error" }
   | { estado: "vacio" }
-  | { estado: "listo"; paradas: Parada[]; origen: "local" | "publicado" };
+  | {
+      estado: "listo";
+      paradas: Parada[];
+      origen: "local" | "publicado";
+      circuitoId?: string;
+      /** El servidor no respondió: se muestra la última copia guardada en este teléfono. */
+      desdeCopia?: boolean;
+    };
+
+type Copia = { paradas: Parada[]; circuitoId?: string };
+
+const CLAVE_COPIA = "palmcon.circuito.v1";
+const ESPERA_MAXIMA_MS = 2500;
+
+/** La copia local es lo que permite abrir el circuito y las fichas sin señal en el vivero. */
+function guardarCopia(copia: Copia | null) {
+  try {
+    if (copia) localStorage.setItem(CLAVE_COPIA, JSON.stringify(copia));
+    else localStorage.removeItem(CLAVE_COPIA);
+  } catch {
+    // Sin almacenamiento no hay copia; la app sigue funcionando con red.
+  }
+}
+
+function leerCopia(): Copia | null {
+  try {
+    const guardado = localStorage.getItem(CLAVE_COPIA);
+    if (!guardado) return null;
+    const valor = JSON.parse(guardado) as Copia;
+    if (!Array.isArray(valor.paradas) || valor.paradas.length === 0) return null;
+    return valor;
+  } catch {
+    return null;
+  }
+}
 
 function registro(valor: unknown): Record<string, unknown> | undefined {
   if (Array.isArray(valor)) return registro(valor[0]);
@@ -25,6 +59,12 @@ function texto(valor: unknown) {
   if (typeof valor === "string") return valor.trim();
   if (typeof valor === "number") return String(valor);
   return "";
+}
+
+function numero(valor: unknown) {
+  if (valor === null || valor === undefined || valor === "") return undefined;
+  const n = Number(valor);
+  return Number.isFinite(n) ? n : undefined;
 }
 
 function aParada(fila: Record<string, unknown>): Parada | null {
@@ -86,24 +126,29 @@ function aParada(fila: Record<string, unknown>): Parada | null {
 
   return {
     orden: Number(fila.orden),
+    individuoId: texto(individuo.id) || undefined,
     codigo: texto(individuo.codigo),
     nombreComun: nombre,
     otrosNombres: nombres.slice(1),
     nombreCientifico: texto(taxon.nombre_aceptado),
     indicacion: texto(fila.indicacion),
+    lat: numero(individuo.lat),
+    lon: numero(individuo.lon),
+    precisionM: numero(individuo.precision_m),
+    coordenadaPlaceholder: individuo.coordenada_placeholder === true,
     ficha: contenido,
   };
 }
 
 async function paradasPublicadas() {
   const supabase = await loadSupabase();
-  if (!supabase) return [];
+  if (!supabase) return { paradas: [] as Parada[], circuitoId: undefined as string | undefined };
   const { data, error } = await supabase
     .from("paradas")
     .select(
-      `orden, indicacion,
+      `circuito_id, orden, indicacion,
        individuos!inner (
-         codigo,
+         id, codigo, lat, lon, precision_m, coordenada_placeholder,
          fichas!inner (
            estado, resumen, morfologia, habitat, propagacion, curiosidades,
            conservacion_categoria, conservacion_fuente, conservacion_anio,
@@ -118,10 +163,12 @@ async function paradasPublicadas() {
     .eq("individuos.fichas.estado", "publicada")
     .order("orden", { ascending: true });
   if (error) throw error;
-  return ((data ?? []) as Record<string, unknown>[])
+  const filas = (data ?? []) as Record<string, unknown>[];
+  const paradas = filas
     .map(aParada)
     .filter((parada): parada is Parada => parada !== null)
     .sort((a, b) => a.orden - b.orden);
+  return { paradas, circuitoId: texto(filas[0]?.circuito_id) || undefined };
 }
 
 export function useCircuito(): Circuito {
@@ -134,20 +181,47 @@ export function useCircuito(): Circuito {
   useEffect(() => {
     if (!supabaseConfigured) return;
     let activo = true;
+
+    const usarCopia = () => {
+      const copia = leerCopia();
+      if (!activo || !copia) return false;
+      setCircuito((actual) =>
+        actual.estado === "listo" && !actual.desdeCopia
+          ? actual
+          : {
+              estado: "listo",
+              paradas: copia.paradas,
+              origen: "publicado",
+              circuitoId: copia.circuitoId,
+              desdeCopia: true,
+            },
+      );
+      return true;
+    };
+
+    // Sin red no se espera al servidor. Con red lenta, tras unos segundos se muestra la
+    // copia guardada y, si el servidor responde después, se reemplaza por lo publicado.
+    const espera = navigator.onLine === false ? 0 : ESPERA_MAXIMA_MS;
+    const temporizador = window.setTimeout(usarCopia, espera);
+
     paradasPublicadas()
-      .then((paradas) => {
+      .then(({ paradas, circuitoId }) => {
         if (!activo) return;
+        guardarCopia(paradas.length > 0 ? { paradas, circuitoId } : null);
         setCircuito(
           paradas.length === 0
             ? { estado: "vacio" }
-            : { estado: "listo", paradas, origen: "publicado" },
+            : { estado: "listo", paradas, origen: "publicado", circuitoId },
         );
       })
       .catch(() => {
-        if (activo) setCircuito({ estado: "error" });
-      });
+        if (activo && !usarCopia()) setCircuito({ estado: "error" });
+      })
+      .finally(() => window.clearTimeout(temporizador));
+
     return () => {
       activo = false;
+      window.clearTimeout(temporizador);
     };
   }, []);
 

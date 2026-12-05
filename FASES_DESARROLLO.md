@@ -483,3 +483,33 @@ El resto de la redacción lo ajusta Ciencias Forestales. Esto alcanza para desar
 Aguaje → aguajillo (comparar dos palmeras de zonas húmedas) → huasaí → ungurahui → pijuayo → chambira → yarina → huacrapona → cashapona (raíces zanco) → shapaja → irapay → piassaba.
 
 Ese orden se carga en el circuito y el admin puede cambiarlo cuando se conozca el sendero real.
+
+---
+
+## Estado de avance (2026-12-05)
+
+| Fase | Estado | Notas |
+|---|---|---|
+| 0 a 3 | Hechas | Base, datos, ficha, inicio, lista y recorrido |
+| 4 Mapa | Hecha | MapLibre + OpenStreetMap. Pines numerados con visitado/pendiente (marca ✓ además del color), botón "¿Dónde estoy?" (la ubicación no sale del teléfono), tarjeta con distancia e indicación de acceso cuando la precisión es peor que 15 m o no se midió. Con coordenada de desarrollo no se muestra distancia |
+| 5 Administración | **Pendiente** | Necesita un proyecto Supabase real (Auth, roles). No se escribió código que no se pueda probar. `/admin` solo enlaza a `/admin/qr` |
+| 6 QR imprimible | Hecha | `/admin/qr`: placa de 80 × 105 mm a 300 ppp (QR nivel Q de ~6 cm, código, nombre común, frase), PNG, PDF por placa y planilla A4 de 3 × 3 con marcas de corte. Sin login hasta la fase 5 |
+| 7 Encuesta y evidencia | Mitad pública hecha | Encuesta de 4 preguntas, sesión anónima, un envío por teléfono, eventos `escaneo` y `vista_de_mapa`, cola local. Migración `20261205130000` limita comentarios y exige una encuesta por sesión. **Pendiente:** tablero y exportación (requieren login de administrador) |
+| 8 PWA con poca señal | Hecha en la app, sin verificar el service worker | Copia local del circuito, teselas y fotos por caché de ejecución, aviso de modo sin señal |
+| 9 Despliegue | Pendiente | Necesita VPS, dominio y Supabase |
+
+### Decisiones tomadas en esta etapa
+
+- **Un solo cliente de Supabase.** Antes cada llamada creaba uno nuevo y chocaban por la sesión guardada.
+- **El worker de MapLibre se empaqueta explícitamente** (`?worker&url`). En desarrollo funcionaba sin eso, pero en el build de producción el mapa no cargaba.
+- **Precarga (fase 8):** se guardan los textos de todas las fichas (copia local) y las fotos solo de las fichas que el visitante abre. La precarga de las 12 fotos principales queda descartada hasta conocer el peso de las fotos reales.
+- **Teselas:** solo se guardan las que el visitante llegó a ver, porque la política de OpenStreetMap no permite descargas masivas.
+- **Encuesta:** las preguntas 3 y 4 se guardan unidas en la columna `comentario` ("Quedó claro: … / Mejorar: …").
+- **Sin base conectada** la encuesta se muestra pero declara que no guarda la respuesta.
+
+### Cómo se probó
+
+- Mapa, ficha, encuesta, cola y modo sin señal, en el navegador a 360 y 390 px, contra un servidor simulado de la API REST de Supabase (no incluido en el repositorio).
+- QR de las placas: se decodificaron con jsQR, también con un parche gris sobre el código.
+- Migraciones y semilla: en Postgres embebido (PGlite), incluida la comprobación de la fase 1 y las restricciones nuevas.
+- **No probado:** el service worker (el navegador integrado no lo registra), Supabase real, Safari iOS y Android reales, y la impresión física.

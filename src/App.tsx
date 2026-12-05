@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { t } from "./i18n";
 import { AdminPage } from "./pages/AdminPage";
+import { AdminQrPage } from "./pages/AdminQrPage";
 import { FinPage } from "./pages/FinPage";
 import { HomePage } from "./pages/HomePage";
 import { IndividualPage } from "./pages/IndividualPage";
@@ -22,6 +23,7 @@ const router = createBrowserRouter([
       { path: "fin", element: <FinPage /> },
       { path: "encuesta", element: <SurveyPage /> },
       { path: "admin", element: <AdminPage /> },
+      { path: "admin/qr", element: <AdminQrPage /> },
       {
         path: "*",
         element: <StatusPage title={t.notFound.title} body={t.notFound.body} />,

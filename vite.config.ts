@@ -7,6 +7,10 @@ const themeColor = "#12382c";
 const backgroundColor = "#f4efe3";
 
 export default defineConfig({
+  // MapLibre carga su worker por una ruta relativa a su propio archivo. Si Vite lo
+  // reempaqueta en desarrollo, esa ruta se rompe ("Worker failed to load").
+  optimizeDeps: { exclude: ["maplibre-gl"] },
+  worker: { format: "es" },
   plugins: [
     react(),
     VitePWA({
@@ -44,6 +48,34 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,ico,webmanifest}"],
         navigateFallback: "index.html",
+        // La generación de PDF es de administración: no pesa en la primera visita del público.
+        globIgnores: ["**/assets/{jspdf,html2canvas,purify,index.es}*.js"],
+        // El chunk del mapa pesa más de 2 MiB, el tope por defecto del precaché.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            // Teselas del mapa: solo se guardan las zonas que el visitante llegó a ver
+            // (la política de uso de OpenStreetMap no permite descargas masivas).
+            urlPattern: ({ url }) => /\/\d{1,2}\/\d+\/\d+\.(png|jpe?g|webp)$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "palmcon-mapa",
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // Fotos de las fichas que el visitante abre.
+            urlPattern: ({ request, url }) =>
+              request.destination === "image" && url.origin !== self.location.origin,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "palmcon-fotos",
+              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
       devOptions: {
         enabled: false,
