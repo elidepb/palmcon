@@ -1,0 +1,9 @@
+node_modules
+dist
+.vite
+.DS_Store
+
+# Entornos con claves reales. Las plantillas sí se versionan.
+.env.local
+.env.piloto
+.env.*.local
