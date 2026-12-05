@@ -1,9 +1,12 @@
-import { FormEvent, useMemo, useState } from "react";
+import { type CSSProperties, FormEvent, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { FotoParada } from "../components/FotoParada";
+import { IcoBuscar, IcoCheck, IcoSiguiente } from "../components/Iconos";
 import { t } from "../i18n";
 import { especiesDe } from "../lib/paradas";
 import { useCircuito } from "../lib/useCircuito";
 import { usePageTitle } from "../lib/usePageTitle";
+import { useVistas } from "../lib/visitas";
 
 export function SpeciesPage() {
   const circuito = useCircuito();
@@ -11,6 +14,7 @@ export function SpeciesPage() {
   const [consulta, setConsulta] = useState("");
   usePageTitle(t.species.title);
 
+  const vistas = useVistas();
   const especies = useMemo(
     () => (circuito.estado === "listo" ? especiesDe(circuito.paradas, consulta) : []),
     [circuito, consulta],
@@ -24,16 +28,21 @@ export function SpeciesPage() {
   }
 
   return (
-    <article className="sheet">
-      <h1>{t.species.title}</h1>
-      <p className="lead">{t.species.body}</p>
-      {circuito.estado === "cargando" ? <p>{t.species.loading}</p> : null}
-      {circuito.estado === "error" ? <p>{t.species.error}</p> : null}
-      {circuito.estado === "vacio" ? <p>{t.species.empty}</p> : null}
+    <div className="page">
+      <header className="page-head">
+        <h1>{t.species.heading}</h1>
+      </header>
+      <p className="page-lead">{t.species.body}</p>
+      {circuito.estado === "cargando" ? <p className="page-msg">{t.species.loading}</p> : null}
+      {circuito.estado === "error" ? <p className="page-msg">{t.species.error}</p> : null}
+      {circuito.estado === "vacio" ? <p className="page-msg">{t.species.empty}</p> : null}
       {circuito.estado === "listo" ? (
         <>
-          <form className="search" onSubmit={ir}>
-            <label htmlFor="buscar-especie">{t.species.label}</label>
+          <form className="search-pill" onSubmit={ir} role="search">
+            <label htmlFor="buscar-especie" className="sr-only">
+              {t.species.label}
+            </label>
+            <IcoBuscar />
             <input
               id="buscar-especie"
               type="search"
@@ -43,29 +52,38 @@ export function SpeciesPage() {
               onChange={(event) => setConsulta(event.target.value)}
             />
           </form>
-          {especies.length === 0 ? <p>{t.species.emptyQuery}</p> : null}
-          <ul className="stops">
-            {especies.map((especie) => (
-              <li key={especie.nombreCientifico}>
-                <Link
-                  className={especie.fotoPequena ? "with-thumb" : undefined}
-                  to={`/i/${encodeURIComponent(especie.codigo)}`}
-                >
-                  <span className="num">{especie.orden}</span>
-                  {especie.fotoPequena ? (
-                    <img className="thumb" src={especie.fotoPequena} alt="" width={48} height={48} />
-                  ) : null}
-                  <span>
-                    <strong>{especie.nombreComun}</strong>
-                    <span className="latin">{especie.nombreCientifico}</span>
-                    <span className="stop-code">{especie.codigo}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+          <p className="count" role="status">
+            {especies.length} {especies.length === 1 ? t.species.countOne : t.species.count}
+          </p>
+          {especies.length === 0 ? <p className="page-msg">{t.species.emptyQuery}</p> : null}
+          <ul className="species-grid">
+            {especies.map((especie, indice) => {
+              const vista = vistas.includes(especie.codigo);
+              return (
+                <li key={especie.parada.nombreCientifico} style={{ "--i": Math.min(indice, 11) } as CSSProperties}>
+                  <Link className="species-card" to={`/i/${encodeURIComponent(especie.codigo)}`}>
+                    <FotoParada parada={especie.parada} tamano="pequena" />
+                    {vista ? (
+                      <span className="badge-seen">
+                        <IcoCheck />
+                        {t.map.seen}
+                      </span>
+                    ) : null}
+                    <span className="species-text">
+                      <strong className="nombre">{especie.nombreComun}</strong>
+                      <span className="latin">{especie.nombreCientifico}</span>
+                      <span className="stop-code">{especie.codigo}</span>
+                    </span>
+                    <span className="species-go" aria-hidden="true">
+                      <IcoSiguiente />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </>
       ) : null}
-    </article>
+    </div>
   );
 }

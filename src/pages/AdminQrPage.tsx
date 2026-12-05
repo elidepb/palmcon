@@ -79,7 +79,7 @@ export function AdminQrPage() {
 
           <ul className="plaques">
             {paradas.map((parada) => (
-              <li key={parada.codigo}>
+              <li key={parada.codigo} id={parada.codigo}>
                 <Vista parada={parada} />
                 <div>
                   <strong>{parada.nombreComun}</strong>

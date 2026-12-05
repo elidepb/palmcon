@@ -1,24 +1,23 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { IcoEstrella } from "../components/Iconos";
+import { IlustracionEncuesta } from "../components/IlustracionEncuesta";
 import { t } from "../i18n";
-import { enviarEncuesta, LIMITE_COMENTARIO, yaRespondio, type Perfil } from "../lib/encuesta";
-import { useCircuito } from "../lib/useCircuito";
+import { enviarEncuesta, LIMITE_COMENTARIO, yaRespondio, type Aprendizaje, type Perfil } from "../lib/encuesta";
 import { usePageTitle } from "../lib/usePageTitle";
 
 const PUNTAJES = [1, 2, 3, 4, 5] as const;
 
 export function SurveyPage() {
-  const circuito = useCircuito();
   const [puntaje, setPuntaje] = useState(0);
   const [perfil, setPerfil] = useState<Perfil | "">("");
+  const [aprendizaje, setAprendizaje] = useState<Aprendizaje | "">("");
   const [claro, setClaro] = useState("");
   const [mejorar, setMejorar] = useState("");
   const [falta, setFalta] = useState(false);
   const [enviada, setEnviada] = useState(false);
   usePageTitle(t.survey.title);
 
-  const circuitoId = circuito.estado === "listo" ? circuito.circuitoId : undefined;
-  const sinBase = circuito.estado === "listo" && circuito.origen === "local";
 
   function alEnviar(evento: FormEvent) {
     evento.preventDefault();
@@ -26,37 +25,41 @@ export function SurveyPage() {
       setFalta(true);
       return;
     }
-    enviarEncuesta({ puntaje, perfil, claro, mejorar }, circuitoId);
+    enviarEncuesta({ puntaje, perfil, aprendizaje, claro, mejorar });
     setEnviada(true);
   }
 
   if (enviada || yaRespondio()) {
     return (
-      <article className="sheet">
-        <h1>{t.survey.thanksTitle}</h1>
-        <p>{!enviada ? t.survey.alreadyAnswered : sinBase ? t.survey.notSaved : t.survey.thanks}</p>
+      <div className="page narrow survey-page">
+        <IlustracionEncuesta />
+        <h1 className="survey-title">{t.survey.thanksTitle}</h1>
+        <p className="page-lead center">
+          {!enviada ? t.survey.alreadyAnswered : t.survey.thanks}
+        </p>
         <div className="actions">
-          <Link className="button" to="/">
+          <Link className="button pill" to="/">
             {t.individual.home}
           </Link>
-          <Link className="button secondary" to="/mapa">
+          <Link className="button pill secondary" to="/mapa">
             {t.finish.back}
           </Link>
         </div>
-      </article>
+      </div>
     );
   }
 
   return (
-    <article className="sheet">
-      <h1>{t.survey.title}</h1>
-      <p>{t.survey.body}</p>
+    <div className="page narrow survey-page">
+      <IlustracionEncuesta />
+      <h1 className="survey-title">{t.survey.heading}</h1>
+      <p className="page-lead center">{t.survey.body}</p>
       <form className="survey" onSubmit={alEnviar} noValidate>
         <fieldset aria-describedby={falta ? "puntaje-falta" : undefined}>
           <legend>{t.survey.q1}</legend>
           <div className="scores">
             {PUNTAJES.map((valor) => (
-              <label key={valor} className={puntaje === valor ? "score on" : "score"}>
+              <label key={valor} className={valor <= puntaje ? "score on" : "score"}>
                 <input
                   type="radio"
                   name="puntaje"
@@ -67,7 +70,10 @@ export function SurveyPage() {
                     setFalta(false);
                   }}
                 />
-                <span>{valor}</span>
+                <IcoEstrella llena={valor <= puntaje} />
+                <span className="sr-only">
+                  {valor} {t.survey.stars}
+                </span>
               </label>
             ))}
           </div>
@@ -100,6 +106,24 @@ export function SurveyPage() {
           </div>
         </fieldset>
 
+        <fieldset>
+          <legend>{t.survey.qLearn}</legend>
+          <div className="choices">
+            {(["mucho", "algo", "nada"] as const).map((valor) => (
+              <label key={valor} className={aprendizaje === valor ? "choice on" : "choice"}>
+                <input
+                  type="radio"
+                  name="aprendizaje"
+                  value={valor}
+                  checked={aprendizaje === valor}
+                  onChange={() => setAprendizaje(valor)}
+                />
+                <span>{t.survey.learn[valor]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <label className="field">
           <span>{t.survey.q3}</span>
           <textarea
@@ -122,11 +146,11 @@ export function SurveyPage() {
 
         <p className="privacy">{t.survey.privacy}</p>
         <div className="actions">
-          <button type="submit" className="button">
+          <button type="submit" className="button pill">
             {t.survey.send}
           </button>
         </div>
       </form>
-    </article>
+    </div>
   );
 }

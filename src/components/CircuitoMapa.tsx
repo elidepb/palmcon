@@ -21,7 +21,7 @@ maplibregl.setWorkerUrl(workerUrl);
 
 const TESELAS = import.meta.env.VITE_MAP_TILES_URL?.trim() || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
-const ESTILO: maplibregl.StyleSpecification = {
+export const ESTILO: maplibregl.StyleSpecification = {
   version: 8,
   sources: {
     base: {
@@ -70,10 +70,11 @@ export default function CircuitoMapa({ paradas, vistas, seleccionada, ubicacion,
       center: centro,
       zoom: 17,
       maxZoom: 19,
-      attributionControl: { compact: true },
+      attributionControl: false,
       cooperativeGestures: false,
     });
-    instancia.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    instancia.addControl(new maplibregl.AttributionControl({ compact: true }), "top-left");
+    instancia.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     mapa.current = instancia;
 
     const creados = pines.current;
@@ -124,7 +125,7 @@ export default function CircuitoMapa({ paradas, vistas, seleccionada, ubicacion,
     if (!seleccionada || !mapa.current) return;
     const pin = pines.current.get(seleccionada);
     if (!pin) return;
-    mapa.current.easeTo({ center: pin.marker.getLngLat(), duration: 400 });
+    mapa.current.easeTo({ center: pin.marker.getLngLat(), offset: [0, -90], duration: 400 });
   }, [seleccionada, paradas]);
 
   // Punto de quien recorre. Las coordenadas viven solo en este teléfono.

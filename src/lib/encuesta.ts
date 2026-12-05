@@ -5,10 +5,12 @@ const CLAVE = "palmcon.encuestaEnviada";
 export const LIMITE_COMENTARIO = 500;
 
 export type Perfil = "estudiante" | "visitante";
+export type Aprendizaje = "mucho" | "algo" | "nada";
 
 export type RespuestaEncuesta = {
   puntaje: number;
   perfil: Perfil | "";
+  aprendizaje: Aprendizaje | "";
   claro: string;
   mejorar: string;
 };
@@ -38,16 +40,14 @@ export function armarComentario(claro: string, mejorar: string) {
   return partes.length > 0 ? partes.join("\n") : null;
 }
 
-/** Guarda la respuesta en el teléfono y la envía cuando hay base y señal. */
-export function enviarEncuesta(respuesta: RespuestaEncuesta, circuitoId: string | undefined) {
-  if (circuitoId) {
-    encolar("encuestas", {
-      circuito_id: circuitoId,
-      puntaje: respuesta.puntaje,
-      comentario: armarComentario(respuesta.claro, respuesta.mejorar),
-      perfil: respuesta.perfil || null,
-      sesion_anonima: sesionAnonima(),
-    });
-  }
+/** Guarda la respuesta en el teléfono y la envía cuando hay señal. */
+export function enviarEncuesta(respuesta: RespuestaEncuesta) {
+  encolar("encuestas", {
+    puntaje: respuesta.puntaje,
+    comentario: armarComentario(respuesta.claro, respuesta.mejorar),
+    perfil: respuesta.perfil || null,
+    aprendizaje: respuesta.aprendizaje || null,
+    sesion_anonima: sesionAnonima(),
+  });
   marcarRespondida();
 }

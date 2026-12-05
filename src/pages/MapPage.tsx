@@ -1,12 +1,15 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Ubicacion } from "../components/CircuitoMapa";
+import { FotoParada } from "../components/FotoParada";
+import { IcoCheck, IcoChevron, IcoSiguiente, IcoUbicacion } from "../components/Iconos";
 import { t } from "../i18n";
 import { registrarVistaDeMapa } from "../lib/eventos";
 import { distanciaM, necesitaIndicacion, tienePosicion, type Parada } from "../lib/paradas";
 import { useCircuito } from "../lib/useCircuito";
 import { usePageTitle } from "../lib/usePageTitle";
-import { leerVistas, visitasDelCircuito } from "../lib/visitas";
+import { ReiniciarRecorrido } from "../components/ReiniciarRecorrido";
+import { useVistas, visitasDelCircuito } from "../lib/visitas";
 
 const CircuitoMapa = lazy(() => import("../components/CircuitoMapa"));
 
@@ -82,14 +85,16 @@ function TarjetaParada({ parada, ubicacion }: { parada: Parada; ubicacion: Ubica
 
   return (
     <section className="stop-card" aria-live="polite" aria-label={t.map.cardLabel}>
-      <p className="stop-card-head">
-        <span className="num">{parada.orden}</span>
-        <span>
-          <strong>{parada.nombreComun}</strong>
+      <div className="stop-card-head">
+        <FotoParada parada={parada} tamano="pequena" className="thumb" />
+        <p>
+          <strong className="nombre">{parada.nombreComun}</strong>
           <span className="latin">{parada.nombreCientifico}</span>
-          <span className="stop-code">{parada.codigo}</span>
-        </span>
-      </p>
+          <span className="stop-code">
+            {t.map.stopLabel} {parada.orden} · {parada.codigo}
+          </span>
+        </p>
+      </div>
       {distancia !== null ? (
         <p className="stop-distance">
           {t.map.distance} {formatoDistancia(distancia)}
@@ -101,8 +106,9 @@ function TarjetaParada({ parada, ubicacion }: { parada: Parada; ubicacion: Ubica
         </p>
       ) : null}
       {parada.coordenadaPlaceholder ? <p className="hint">{t.map.referencePosition}</p> : null}
-      <Link className="button" to={`/i/${encodeURIComponent(parada.codigo)}`}>
+      <Link className="button pill" to={`/i/${encodeURIComponent(parada.codigo)}`}>
         {t.map.openCard}
+        <IcoSiguiente />
       </Link>
     </section>
   );
@@ -116,9 +122,10 @@ export function MapPage() {
   usePageTitle(t.map.title);
 
   const paradas = circuito.estado === "listo" ? circuito.paradas : null;
+  const guardadas = useVistas();
   const vistas = useMemo(
-    () => (paradas ? visitasDelCircuito(paradas, leerVistas()) : []),
-    [paradas],
+    () => (paradas ? visitasDelCircuito(paradas, guardadas) : []),
+    [paradas, guardadas],
   );
   const actual = paradas?.find((parada) => parada.codigo === seleccionada) ?? null;
   const hayPosiciones = paradas?.some(tienePosicion) ?? false;
@@ -134,18 +141,23 @@ export function MapPage() {
   }, []);
 
   return (
-    <article className="sheet map-page">
-      <h1>{t.map.title}</h1>
-      {circuito.estado === "cargando" ? <p>{t.map.loading}</p> : null}
-      {circuito.estado === "error" ? <p>{t.map.error}</p> : null}
-      {circuito.estado === "vacio" ? <p>{t.map.empty}</p> : null}
+    <div className="page map-page">
+      <header className="page-head">
+        <h1>{t.map.title}</h1>
+        {circuito.estado === "listo" ? (
+          <p className="chip-progress" role="status">
+            {vistas.length} {t.map.of} {circuito.paradas.length} {t.map.seenCount}
+          </p>
+        ) : null}
+      </header>
+      {circuito.estado === "cargando" ? <p className="page-msg">{t.map.loading}</p> : null}
+      {circuito.estado === "error" ? <p className="page-msg">{t.map.error}</p> : null}
+      {circuito.estado === "vacio" ? <p className="page-msg">{t.map.empty}</p> : null}
       {circuito.estado === "listo" ? (
         <>
-          <p className="progress">
-            {vistas.length} {t.map.of} {circuito.paradas.length}
-          </p>
-
           {circuito.desdeCopia ? <p className="notice">{t.map.cachedNote}</p> : null}
+          <div className="map-layout">
+          <div className="map-col">
           {hayPosiciones ? (
             <>
               {!enLinea ? <p className="notice">{t.map.offlineMap}</p> : null}
@@ -159,54 +171,67 @@ export function MapPage() {
                     onSeleccionar={setSeleccionada}
                   />
                 </Suspense>
-              </div>
-              <div className="map-tools">
-                <button type="button" className="button secondary" onClick={pedir}>
-                  {t.map.whereAmI}
+                <button type="button" className="locate" onClick={pedir} aria-label={t.map.whereAmI}>
+                  <IcoUbicacion />
                 </button>
-                {estadoUbicacion === "buscando" ? <p role="status">{t.map.locating}</p> : null}
-                {estadoUbicacion === "negada" ? <p role="status">{t.map.locationDenied}</p> : null}
-                {estadoUbicacion === "error" ? <p role="status">{t.map.locationError}</p> : null}
+                <div className="map-float">
+                  {actual ? (
+                    <TarjetaParada parada={actual} ubicacion={ubicacion} />
+                  ) : (
+                    <p className="map-hint">{t.map.pickAStop}</p>
+                  )}
+                </div>
               </div>
-              {actual ? (
-                <TarjetaParada parada={actual} ubicacion={ubicacion} />
-              ) : (
-                <p className="map-hint">{t.map.pickAStop}</p>
-              )}
+              {estadoUbicacion === "buscando" ? <p role="status" className="page-msg">{t.map.locating}</p> : null}
+              {estadoUbicacion === "negada" ? <p role="status" className="page-msg">{t.map.locationDenied}</p> : null}
+              {estadoUbicacion === "error" ? <p role="status" className="page-msg">{t.map.locationError}</p> : null}
             </>
           ) : (
-            <p>{t.map.noPositions}</p>
+            <p className="page-msg">{t.map.noPositions}</p>
           )}
 
-          {circuito.origen === "local" ? <p>{t.map.localNote}</p> : null}
-          <h2>{t.map.stopsTitle}</h2>
-          <p className="lead">{t.map.lead}</p>
-          <ol className="stops">
+          </div>
+          <div className="list-col">
+          {circuito.origen === "local" ? <p className="page-msg">{t.map.localNote}</p> : null}
+          <h2 className="section-title">{t.map.list}</h2>
+          <ol className="stop-list">
             {circuito.paradas.map((parada) => {
               const vista = vistas.includes(parada.codigo);
               return (
                 <li key={parada.codigo} id={parada.codigo}>
-                  <Link to={`/i/${encodeURIComponent(parada.codigo)}`}>
-                    <span className="num">{parada.orden}</span>
-                    <span>
-                      <strong>{parada.nombreComun}</strong>
+                  <Link to={`/i/${encodeURIComponent(parada.codigo)}`} className="stop-row">
+                    <FotoParada parada={parada} tamano="pequena" className="thumb" />
+                    <span className="stop-text">
+                      <strong className="nombre">{parada.nombreComun}</strong>
                       <span className="latin">{parada.nombreCientifico}</span>
-                      <span className="stop-code">{parada.codigo}</span>
-                      {vista ? <span className="seen">{t.map.seen}</span> : null}
-                      {parada.indicacion ? <span className="hint">{parada.indicacion}</span> : null}
+                      <span className="stop-code">
+                        {t.map.stopLabel} {parada.orden} · {parada.codigo}
+                      </span>
+                      {parada.indicacion && !vista ? <span className="hint">{parada.indicacion}</span> : null}
                     </span>
+                    {vista ? (
+                      <span className="badge-seen inline">
+                        <IcoCheck />
+                        {t.map.seen}
+                      </span>
+                    ) : (
+                      <IcoChevron className="row-go" />
+                    )}
                   </Link>
                 </li>
               );
             })}
           </ol>
           <div className="actions">
-            <Link className="button secondary" to="/fin">
+            <Link className="button pill secondary" to="/fin">
               {t.map.finish}
             </Link>
+            {vistas.length > 0 ? <ReiniciarRecorrido /> : null}
+          </div>
+          </div>
           </div>
         </>
       ) : null}
-    </article>
+    </div>
   );
 }

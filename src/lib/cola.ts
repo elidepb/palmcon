@@ -1,14 +1,15 @@
-import { loadSupabase, supabaseConfigured } from "./supabase";
+import { pedir } from "./api";
 
 /**
  * Cola local de encuestas y eventos. Todo se guarda primero en el teléfono y se envía
- * cuando hay base y señal, para que una caída de red en el vivero no pierda nada.
+ * cuando hay señal, para que una caída de red en el vivero no pierda nada.
  */
 export type Tabla = "encuestas" | "eventos_uso";
 export type Pendiente = { id: string; tabla: Tabla; fila: Record<string, unknown> };
 
 const CLAVE = "palmcon.cola";
 const MAXIMO = 200;
+const RUTAS: Record<Tabla, string> = { encuestas: "/encuestas", eventos_uso: "/eventos" };
 let enviando = false;
 
 export function leerCola(): Pendiente[] {
@@ -52,18 +53,20 @@ export function encolar(tabla: Tabla, fila: Record<string, unknown>) {
 
 /** Envía lo pendiente en orden. Se detiene en el primer fallo de red y reintenta después. */
 export async function enviarCola() {
-  if (!supabaseConfigured || enviando || typeof navigator === "undefined" || navigator.onLine === false) return;
+  if (enviando || typeof navigator === "undefined" || navigator.onLine === false) return;
   enviando = true;
   try {
-    const supabase = await loadSupabase();
-    if (!supabase) return;
     for (const item of leerCola()) {
-      const { error } = await supabase.from(item.tabla).insert(item.fila);
-      // 23505: ya estaba registrada (la misma sesión no se cuenta dos veces). Se da por enviada.
-      if (error && error.code !== "23505") {
-        const rechazada = /^(22|23|42)/.test(error.code ?? "") || error.code === "PGRST204";
-        if (!rechazada) break; // red o servidor caído: se reintenta más tarde
-      }
+      const respuesta = await pedir(RUTAS[item.tabla], {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item.fila),
+      });
+      // 2xx: guardada (o ya estaba: la misma sesión no se cuenta dos veces).
+      // 4xx salvo 408/429: el servidor la rechaza y reintentar no sirve, se descarta.
+      // Todo lo demás es red o servidor caído: se queda en la cola para más tarde.
+      const descartar = respuesta.ok || (respuesta.status >= 400 && respuesta.status < 500 && respuesta.status !== 408 && respuesta.status !== 429);
+      if (!descartar) break;
       guardarCola(leerCola().filter((otro) => otro.id !== item.id));
     }
   } catch {

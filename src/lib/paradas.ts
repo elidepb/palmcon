@@ -11,7 +11,14 @@ export type FotoFicha = {
   alt: string;
   autor: string;
   licencia: string;
+  /** Página de donde viene la foto, para citarla. */
+  origen?: string;
 };
+
+/** Cada foto local tiene una versión chica, con el mismo nombre y "-p" antes de la extensión. */
+export function urlPequena(url: string) {
+  return url.startsWith("/fotos/") ? url.replace(/\.jpg$/, "-p.jpg") : url;
+}
 
 export type ContenidoFicha = {
   autoridad: string;
@@ -28,9 +35,23 @@ export type ContenidoFicha = {
   foto?: FotoFicha;
 };
 
+/** Lo que se sabe de esa palmera en ese lugar, aparte de lo que se sabe de su especie. */
+export type IndividuoFicha = {
+  alturaM?: number;
+  /** Etapa y estado visible: "Adulto con frutos", "Juvenil"… */
+  estado?: string;
+  /** Fecha ISO (AAAA-MM-DD) en que el equipo registró el ejemplar. */
+  fechaRegistro?: string;
+  observaciones?: string;
+  identificadoPor?: string;
+  /** Fecha ISO en que se identificó la especie y fuente taxonómica consultada (RF-13). */
+  fechaIdentificacion?: string;
+  fuenteTaxonomica?: string;
+  verificada?: boolean;
+  verificadoPor?: string;
+};
+
 export type Parada = {
-  /** Identificador del individuo en la base. No existe en el borrador local. */
-  individuoId?: string;
   orden: number;
   codigo: string;
   nombreComun: string;
@@ -45,6 +66,9 @@ export type Parada = {
   /** Coordenada de desarrollo: no es la posición real de la planta. */
   coordenadaPlaceholder?: boolean;
   ficha?: ContenidoFicha;
+  individuo?: IndividuoFicha;
+  /** Texto y datos de demostración: todavía no los validó el equipo botánico. */
+  ejemplo?: boolean;
 };
 
 /** Con precisión peor que esto (o sin medir) la tarjeta muestra la indicación escrita. */
@@ -77,7 +101,8 @@ export type Especie = {
   nombreComun: string;
   nombreCientifico: string;
   orden: number;
-  fotoPequena?: string;
+  /** La parada que representa a la especie, con su ficha y su foto. */
+  parada: Parada;
 };
 
 export function normalizar(texto: string) {
@@ -89,18 +114,23 @@ function numeroCodigo(codigo: string) {
   return Number.isFinite(numero) ? numero : Number.MAX_SAFE_INTEGER;
 }
 
-function tokenCoincide(token: string, consulta: string) {
+function tokenCoincide(token: string, consulta: string, prefijo: boolean) {
   if (token === consulta) return true;
   if (!token.startsWith(consulta)) return false;
+  if (prefijo) return true;
   const siguiente = token[consulta.length];
   return siguiente === undefined || siguiente === " ";
 }
 
-export function paradaCoincide(parada: Parada, consulta: string) {
+/**
+ * Con `prefijo` falso solo cuenta el nombre completo o su primera(s) palabra(s): "aguaje" no trae
+ * "aguajillo". Con `prefijo` verdadero basta el comienzo: "agua" trae las dos.
+ */
+export function paradaCoincide(parada: Parada, consulta: string, prefijo = false) {
   const buscada = normalizar(consulta.trim());
   if (!buscada) return true;
   const tokens = [parada.nombreComun, ...parada.otrosNombres, parada.nombreCientifico, parada.codigo];
-  return tokens.some((token) => tokenCoincide(normalizar(token), buscada));
+  return tokens.some((token) => tokenCoincide(normalizar(token), buscada, prefijo));
 }
 
 /** Una fila por especie. Si hay varios individuos, queda el de código menor. */
@@ -112,22 +142,32 @@ export function especiesDe(paradas: Parada[], consulta: string): Especie[] {
     grupos.set(parada.nombreCientifico, grupo);
   }
 
-  const especies: Especie[] = [];
-  for (const grupo of grupos.values()) {
-    if (!grupo.some((parada) => paradaCoincide(parada, consulta))) continue;
-    const elegida = [...grupo].sort(
-      (a, b) => numeroCodigo(a.codigo) - numeroCodigo(b.codigo) || a.orden - b.orden,
-    )[0];
-    especies.push({
-      codigo: elegida.codigo,
-      nombreComun: elegida.nombreComun,
-      nombreCientifico: elegida.nombreCientifico,
-      orden: Math.min(...grupo.map((parada) => parada.orden)),
-      fotoPequena: elegida.ficha?.foto?.srcPequena,
-    });
-  }
+  const buscar = (prefijo: boolean) => {
+    const encontradas: Especie[] = [];
+    for (const grupo of grupos.values()) {
+      if (!grupo.some((parada) => paradaCoincide(parada, consulta, prefijo))) continue;
+      encontradas.push(resumir(grupo));
+    }
+    return encontradas;
+  };
 
+  // Primero el nombre exacto; si no hay, lo que empieza igual (mientras la persona escribe).
+  const exactas = buscar(false);
+  const especies = exactas.length > 0 ? exactas : buscar(true);
   return especies.sort((a, b) => a.orden - b.orden);
+}
+
+function resumir(grupo: Parada[]): Especie {
+  const elegida = [...grupo].sort(
+    (a, b) => numeroCodigo(a.codigo) - numeroCodigo(b.codigo) || a.orden - b.orden,
+  )[0];
+  return {
+    codigo: elegida.codigo,
+    nombreComun: elegida.nombreComun,
+    nombreCientifico: elegida.nombreCientifico,
+    orden: Math.min(...grupo.map((parada) => parada.orden)),
+    parada: elegida,
+  };
 }
 
 export function siguienteParada(paradas: Parada[], codigo: string): Parada | "fin" | null {

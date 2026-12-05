@@ -1,0 +1,892 @@
+[
+  {
+    "orden": 1,
+    "codigo": "PC-001",
+    "nombreComun": "aguaje",
+    "otrosNombres": [],
+    "nombreCientifico": "Mauritia flexuosa",
+    "indicacion": "Entrando por el portón principal, a la derecha del camino, junto al primer letrero del arboretum.",
+    "lat": -3.8342469511754067,
+    "lon": -73.37455214858171,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 18,
+      "estado": "Adulta con frutos verdes",
+      "fechaRegistro": "2026-11-20",
+      "observaciones": "Hembra. Los frutos aún no maduran: en la temporada de fructificación se ven escamas rojizas.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "L.f.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera alta de los aguajales, reconocible por su copa redonda y sus frutos cubiertos de escamas. En Iquitos el fruto se come, se prepara en bebidas y helados, y se vende en el mercado.",
+      "morfologia": "Palma solitaria que puede superar los 30 m. Tronco liso y grueso, hojas en forma de abanico muy grandes y frutos ovalados cubiertos de escamas rojizas, con la pulpa de color amarillo anaranjado.",
+      "habitat": "Bosques inundables y aguajales de la Amazonía, abundante en Loreto.",
+      "cultivo": "Se propaga por semilla fresca. Pide suelos húmedos o encharcados y germina con lentitud.",
+      "curiosidades": "Hay palmeras macho y hembra: solo las hembras dan fruto. Por eso en los aguajales se cuidan las hembras al cosechar.",
+      "usos": [
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto, palmito y bebidas.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "tradicional",
+          "descripcion": "Fibras de la hoja joven para abanicos, canastos y soguilla.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "construccion",
+          "descripcion": "Uso ocasional del tronco.",
+          "parte": "tronco",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Ecuador",
+        "Guayana Francesa",
+        "Guyana",
+        "Perú",
+        "Surinam",
+        "Trinidad y Tobago",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-001.jpg",
+        "srcPequena": "/fotos/pc-001-p.jpg",
+        "alt": "Aguaje (Mauritia flexuosa): palmera con frutos cubiertos de escamas rojizas.",
+        "autor": "Kristof Zyskowski & Yulia Bereshpolova",
+        "licencia": "CC BY 2.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Arecaceae-_Mauritia_flexuosa_(buriti).jpg"
+      }
+    }
+  },
+  {
+    "orden": 2,
+    "codigo": "PC-011",
+    "nombreComun": "aguajillo",
+    "otrosNombres": [],
+    "nombreCientifico": "Mauritiella armata",
+    "indicacion": "Siguiendo el sendero hacia la izquierda, en la zona baja donde se acumula el agua.",
+    "lat": -3.833930495479204,
+    "lon": -73.37491234669068,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 9,
+      "estado": "Grupo de varios tallos",
+      "fechaRegistro": "2026-11-20",
+      "observaciones": "Crece en macolla; se registró el tallo más alto del grupo.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "(Mart.) Burret",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de zonas húmedas, útil para compararla con el aguaje en la misma visita.",
+      "morfologia": "Crece en grupos de varios tallos que alcanzan unos 15 m. Los tallos tienen espinas y las hojas son en abanico, más pequeñas que las del aguaje. Los frutos tienen escamas rojizas.",
+      "habitat": "Cerca de aguajales y zonas húmedas.",
+      "cultivo": "Se reproduce por semilla y por los brotes de su base. Necesita humedad constante.",
+      "curiosidades": "Se parece al aguaje a simple vista. La pista para distinguirlos es que el aguajillo crece en grupos de varios tallos y el aguaje en un solo tronco.",
+      "usos": [
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto comestible.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "construccion",
+          "descripcion": "Uso menor y techos temporales.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Ecuador",
+        "Guyana",
+        "Perú",
+        "Surinam",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-011.jpg",
+        "srcPequena": "/fotos/pc-011-p.jpg",
+        "alt": "Aguajillo (Mauritiella armata) en su ambiente húmedo.",
+        "autor": "Márcia Martins",
+        "licencia": "CC BY 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Mauritiella_armata_-_M%C3%A1rcia_Martins_-_386066603.jpeg"
+      }
+    }
+  },
+  {
+    "orden": 3,
+    "codigo": "PC-002",
+    "nombreComun": "huasaí",
+    "otrosNombres": [
+      "chonta"
+    ],
+    "nombreCientifico": "Euterpe precatoria",
+    "indicacion": "A 30 pasos de la parada anterior, junto al tronco caído que cruza el sendero.",
+    "lat": -3.8335236238698007,
+    "lon": -73.37513747050878,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 14,
+      "estado": "Adulto con frutos",
+      "fechaRegistro": "2026-11-21",
+      "observaciones": "Tallo delgado y solitario; copa con racimos de fruto oscuro.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Mart.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de fruto y palmito presentes en el mercado de Iquitos. El nombre local más usado es huasaí.",
+      "morfologia": "Palma solitaria de tronco delgado, de hasta unos 20 m. Las hojas forman una copa en plumero y el tallo termina en un cilindro verde liso. Los frutos son pequeños, redondos y de color morado oscuro.",
+      "habitat": "Bosques de la región, de amplia presencia.",
+      "cultivo": "Se siembra por semilla fresca. Prefiere sombra parcial y suelo con buen drenaje.",
+      "curiosidades": "Del fruto se saca una bebida espesa y oscura muy apreciada. Al palmito se le llama también cogollo.",
+      "usos": [
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto y palmito.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "construccion",
+          "descripcion": "Madera para paredes y cercos.",
+          "parte": "tronco",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Ecuador",
+        "Guayana Francesa",
+        "Guyana",
+        "Perú",
+        "Surinam",
+        "Trinidad y Tobago",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-002.jpg",
+        "srcPequena": "/fotos/pc-002-p.jpg",
+        "alt": "Huasaí (Euterpe precatoria): inflorescencia y frutos aún verdes.",
+        "autor": "Vojtěch Zavadil",
+        "licencia": "CC BY-SA 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:14020-Euterpe_precatoria-Washadi.jpg"
+      }
+    }
+  },
+  {
+    "orden": 4,
+    "codigo": "PC-003",
+    "nombreComun": "ungurahui",
+    "otrosNombres": [
+      "unguragui",
+      "hungurahui",
+      "siname"
+    ],
+    "nombreCientifico": "Oenocarpus bataua",
+    "indicacion": "Donde el sendero sube un poco, a la sombra de un árbol grande a mano izquierda.",
+    "lat": -3.8330715443037975,
+    "lon": -73.37504742098153,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 16,
+      "estado": "Adulto",
+      "fechaRegistro": "2026-11-21",
+      "observaciones": "Hojas erguidas con aspecto de pluma. Sin frutos al momento del registro.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Mart.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de bebida y aceite muy conocidos en Iquitos, llamada ungurahui.",
+      "morfologia": "Palma solitaria y robusta, de hasta 25 m. Las hojas son erguidas y sus segmentos salen en distintos planos, lo que le da un aspecto de pluma despeinada. Los frutos son ovalados y de color morado oscuro.",
+      "habitat": "Tierra firme y suelos húmedos.",
+      "cultivo": "Se propaga por semilla. Crece mejor con sol parcial y suelos bien drenados.",
+      "curiosidades": "El aceite que se extrae del fruto se compara por su calidad con el de oliva. Se vende en bebida en los mercados de la ciudad.",
+      "usos": [
+        {
+          "categoria": "alimentario",
+          "descripcion": "Bebida del fruto y aceite.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "construccion",
+          "descripcion": "Tronco y hojas usados en la vivienda.",
+          "parte": "tronco",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "tradicional",
+          "descripcion": "Fibras de la hoja.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Ecuador",
+        "Guayana Francesa",
+        "Guyana",
+        "Panamá",
+        "Perú",
+        "Surinam",
+        "Trinidad y Tobago",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-003.jpg",
+        "srcPequena": "/fotos/pc-003-p.jpg",
+        "alt": "Ungurahui (Oenocarpus bataua): racimo de frutos.",
+        "autor": "P. S. Sena",
+        "licencia": "CC BY-SA 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Fruit_of_patau%C3%A1.JPG"
+      }
+    }
+  },
+  {
+    "orden": 5,
+    "codigo": "PC-004",
+    "nombreComun": "pijuayo",
+    "otrosNombres": [
+      "chunda"
+    ],
+    "nombreCientifico": "Bactris gasipaes",
+    "indicacion": "En el claro cultivado, junto a la cerca de alambre.",
+    "lat": -3.8327098806509943,
+    "lon": -73.37477727239981,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 11,
+      "estado": "Adulto con racimo",
+      "fechaRegistro": "2026-11-22",
+      "observaciones": "Planta cultivada. Tallo cubierto de anillos de espinas negras.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Kunth",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera cultivada, fácil de reconocer en un vivero o una chacra. En Iquitos se llama pijuayo.",
+      "morfologia": "Palma de varios tallos que llega a unos 20 m. El tronco tiene anillos de espinas negras. Los frutos cuelgan en racimos pesados y cambian de verde a rojo, naranja o amarillo.",
+      "habitat": "Cultivada en comunidades y chacras.",
+      "cultivo": "Es la palma cultivada por excelencia: se siembra por semilla o por hijuelos y rinde bien a pleno sol.",
+      "curiosidades": "Se conoce solo en cultivo: las comunidades amazónicas la domesticaron hace mucho. El fruto no se come crudo, se cocina en agua con sal.",
+      "usos": [
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto cocido, chicha y palmito. El racimo se comercializa.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Costa Rica",
+        "Ecuador",
+        "El Salvador",
+        "Guayana Francesa",
+        "Honduras",
+        "Nicaragua",
+        "Panamá",
+        "Perú",
+        "Trinidad y Tobago",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-004.jpg",
+        "srcPequena": "/fotos/pc-004-p.jpg",
+        "alt": "Pijuayo (Bactris gasipaes): palmera espinosa cargada de frutos.",
+        "autor": "Dick Culbert from Gibsons, B.C., Canada",
+        "licencia": "CC BY 2.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Bactris_gasipaes_(29601557151).jpg"
+      }
+    }
+  },
+  {
+    "orden": 6,
+    "codigo": "PC-005",
+    "nombreComun": "chambira",
+    "otrosNombres": [],
+    "nombreCientifico": "Astrocaryum chambira",
+    "indicacion": "Al final de la recta, a la izquierda; cuidado con las espinas, no tocar el tronco.",
+    "lat": -3.832529048824593,
+    "lon": -73.37437204952724,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 12,
+      "estado": "Adulta",
+      "fechaRegistro": "2026-11-22",
+      "observaciones": "Espinas largas en tronco y hojas. Se recomienda mirar sin tocar.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Burret",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera espinosa cuyas fibras se trabajan en artesanía y se venden en la ciudad.",
+      "morfologia": "Palma espinosa de unos 20 m. Tronco y hojas llevan espinas largas y negras. Los frutos son grandes, ovalados y terminan en una punta.",
+      "habitat": "Restingas, bosque secundario y cercanías de poblados.",
+      "cultivo": "Se propaga por semilla; la germinación es lenta. Tolera sol parcial.",
+      "curiosidades": "La fibra de la hoja joven se hila a mano. Con ella se tejen bolsas, hamacas y cordeles, y es base de la artesanía de muchas comunidades.",
+      "usos": [
+        {
+          "categoria": "tradicional",
+          "descripcion": "Fibras de la hoja joven para bolsas, hamacas y abanicos.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto y semilla comestibles.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Brasil",
+        "Colombia",
+        "Ecuador",
+        "Perú",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-005.jpg",
+        "srcPequena": "/fotos/pc-005-p.jpg",
+        "alt": "Chambira (Astrocaryum chambira): frutos de la palmera.",
+        "autor": "Dick Culbert from Gibsons, B.C., Canada",
+        "licencia": "CC BY 2.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Astrocaryum_chambira_(19239068154).jpg"
+      }
+    }
+  },
+  {
+    "orden": 7,
+    "codigo": "PC-006",
+    "nombreComun": "yarina",
+    "otrosNombres": [
+      "tagua"
+    ],
+    "nombreCientifico": "Phytelephas tenuicaulis",
+    "indicacion": "Bajando hacia la quebrada, entre los árboles del sotobosque.",
+    "lat": -3.8325742567811933,
+    "lon": -73.37392180189103,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 6,
+      "estado": "Adulta con hojas largas",
+      "fechaRegistro": "2026-11-23",
+      "observaciones": "Hojas de varios metros que casi tocan el suelo.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "(Barfod) A.J.Hend.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera cuya semilla, la tagua, se usa en artesanía. En Iquitos se llama yarina.",
+      "morfologia": "Palma de hojas pinnadas muy largas, de varios metros. Hay plantas macho y plantas hembra. Las hembras llevan frutos agrupados en una cabeza espinosa que guarda las semillas.",
+      "habitat": "Tierra firme de los alrededores de Iquitos.",
+      "cultivo": "Se propaga por semilla. Pide sombra y suelos ricos y húmedos.",
+      "curiosidades": "La semilla madura es muy dura y blanca, y se llama marfil vegetal: se talla como el marfil para hacer botones y figuras.",
+      "usos": [
+        {
+          "categoria": "construccion",
+          "descripcion": "Hojas usadas para techar.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "tradicional",
+          "descripcion": "Semilla para artesanía.",
+          "parte": "semilla",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "alimentario",
+          "descripcion": "Palmito ocasional.",
+          "parte": "palmito",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Colombia",
+        "Ecuador",
+        "Perú"
+      ],
+      "foto": {
+        "src": "/fotos/pc-006.jpg",
+        "srcPequena": "/fotos/pc-006-p.jpg",
+        "alt": "Yarina (Phytelephas tenuicaulis) en el sotobosque.",
+        "autor": "Jens-Christian Svenning",
+        "licencia": "CC BY 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Phytelephas_tenuicaulis_74375498.jpg"
+      }
+    }
+  },
+  {
+    "orden": 8,
+    "codigo": "PC-007",
+    "nombreComun": "huacrapona",
+    "otrosNombres": [
+      "pona"
+    ],
+    "nombreCientifico": "Iriartea deltoidea",
+    "indicacion": "En el cruce de dos senderos, frente a la banca de madera.",
+    "lat": -3.8328455045207956,
+    "lon": -73.37356160378208,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 20,
+      "estado": "Adulta",
+      "fechaRegistro": "2026-11-23",
+      "observaciones": "Tronco recto, abultado hacia la mitad, sobre raíces en forma de zancos.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Ruiz & Pav.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de tronco usado en pisos y paredes. En Iquitos se llama huacrapona o pona.",
+      "morfologia": "Palma solitaria de hasta 25 m, con el tronco abultado hacia la mitad. Se apoya en un haz de raíces zanco. Las hojas son pinnadas y sus segmentos tienen forma de abanico irregular.",
+      "habitat": "Bosque de tierra firme.",
+      "cultivo": "Se propaga por semilla; crece con sombra al inicio y luz después. Su crecimiento es rápido.",
+      "curiosidades": "La madera del tronco se abre en tiras duras y se usa para pisos y paredes de casas rurales; es la pona que se ve en muchas viviendas.",
+      "usos": [
+        {
+          "categoria": "construccion",
+          "descripcion": "Madera para pisos y paredes.",
+          "parte": "tronco",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "alimentario",
+          "descripcion": "Palmito ocasional.",
+          "parte": "palmito",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Costa Rica",
+        "Ecuador",
+        "Nicaragua",
+        "Panamá",
+        "Perú",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-007.jpg",
+        "srcPequena": "/fotos/pc-007-p.jpg",
+        "alt": "Huacrapona (Iriartea deltoidea): palmera de tronco liso sobre raíces zancos.",
+        "autor": "Geoff Gallice from Gainesville, FL, USA",
+        "licencia": "CC BY 2.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Flickr_-_ggallice_-_Pambil_palm.jpg"
+      }
+    }
+  },
+  {
+    "orden": 9,
+    "codigo": "PC-008",
+    "nombreComun": "cashapona",
+    "otrosNombres": [],
+    "nombreCientifico": "Socratea exorrhiza",
+    "indicacion": "A pocos metros de la parada anterior, se reconoce por las raíces que parecen patas.",
+    "lat": -3.833252376130199,
+    "lon": -73.37338150472759,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 15,
+      "estado": "Adulta",
+      "fechaRegistro": "2026-11-24",
+      "observaciones": "Raíces zanco con espinitas; el tronco queda levantado del suelo.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "(Mart.) H.Wendl.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de raíces zanco, útil como parada para explicar cómo se afirma en el suelo.",
+      "morfologia": "Palma de tronco delgado, de hasta 20 m, sostenida por raíces zanco con espinitas que la levantan del suelo. Termina en un cilindro verde y las hojas tienen segmentos en abanico.",
+      "habitat": "Bosques de tierra firme y de inundación estacional.",
+      "cultivo": "Se propaga por semilla. Necesita sombra y humedad.",
+      "curiosidades": "Se cuenta que la palma \"camina\" porque emite raíces nuevas y deja morir las viejas. Es un cuento popular: en realidad solo se afirma sobre ellas.",
+      "usos": [
+        {
+          "categoria": "construccion",
+          "descripcion": "Madera para pisos y paredes.",
+          "parte": "tronco",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Costa Rica",
+        "Ecuador",
+        "Guayana Francesa",
+        "Guyana",
+        "Nicaragua",
+        "Panamá",
+        "Perú",
+        "Surinam",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-008.jpg",
+        "srcPequena": "/fotos/pc-008-p.jpg",
+        "alt": "Cashapona (Socratea exorrhiza): raíces zancos largas.",
+        "autor": "SabineDeviche",
+        "licencia": "CC BY-SA 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Long-roots-ecuador-snd.JPG"
+      }
+    }
+  },
+  {
+    "orden": 10,
+    "codigo": "PC-009",
+    "nombreComun": "shapaja",
+    "otrosNombres": [],
+    "nombreCientifico": "Attalea phalerata",
+    "indicacion": "En el área abierta del lado este, a la vista desde el sendero.",
+    "lat": -3.833704455696202,
+    "lon": -73.37347155425483,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 10,
+      "estado": "Adulta",
+      "fechaRegistro": "2026-11-24",
+      "observaciones": "Hojas largas y erguidas; frutos grandes en racimo cuando fructifica.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Mart. ex Spreng.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de hojas muy usadas para techar. En Iquitos el nombre shapaja se aplica a varias Attalea.",
+      "morfologia": "Palma de hojas pinnadas largas y erguidas, de hasta 10 m. Los frutos son grandes, crecen en racimos y tienen una cáscara interna muy dura.",
+      "habitat": "Bosques y áreas abiertas.",
+      "cultivo": "Se propaga por semilla. Soporta sol directo y suelos variados.",
+      "curiosidades": "Las hojas se trenzan para techar casas. Un techo de hoja de shapaja puede durar varios años si se arma bien.",
+      "usos": [
+        {
+          "categoria": "construccion",
+          "descripcion": "Hojas para techo.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto y semilla comestibles.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "tradicional",
+          "descripcion": "Artesanía menor de la hoja.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Paraguay",
+        "Perú"
+      ],
+      "foto": {
+        "src": "/fotos/pc-009.jpg",
+        "srcPequena": "/fotos/pc-009-p.jpg",
+        "alt": "Shapaja (Attalea phalerata) en un pastizal.",
+        "autor": "Bernard DUPONT from FRANCE",
+        "licencia": "CC BY-SA 2.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Acuri_Palm_(Attalea_phalerata)_(30968928603).jpg"
+      }
+    }
+  },
+  {
+    "orden": 11,
+    "codigo": "PC-010",
+    "nombreComun": "irapay",
+    "otrosNombres": [],
+    "nombreCientifico": "Lepidocaryum tenue",
+    "indicacion": "Bajo el dosel, a unos 5 metros del sendero, junto a un helecho grande.",
+    "lat": -3.834020911392405,
+    "lon": -73.37374170283655,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 2,
+      "estado": "Grupo de tallos delgados",
+      "fechaRegistro": "2026-11-25",
+      "observaciones": "Palma pequeña de sotobosque; se mira desde el borde del sendero para no pisarla.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Mart.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de sotobosque. Con su hoja se arman las crisnejas de los techos en Iquitos.",
+      "morfologia": "Palma pequeña de sotobosque, de tallos delgados que crecen en grupo hasta unos 3 m. Las hojas son en abanico y están divididas en segmentos angostos.",
+      "habitat": "Sotobosque.",
+      "cultivo": "Se propaga por semilla y por brotes. Necesita sombra y humedad.",
+      "curiosidades": "Es una de las palmas de techar más apreciadas de la zona: las hojas se doblan sobre un palo para armar las crisnejas.",
+      "usos": [
+        {
+          "categoria": "construccion",
+          "descripcion": "Hojas para techar, en crisnejas.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Brasil",
+        "Colombia",
+        "Guyana",
+        "Perú",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-010.jpg",
+        "srcPequena": "/fotos/pc-010-p.jpg",
+        "alt": "Irapay (Lepidocaryum tenue): hojas en el sotobosque.",
+        "autor": "Monica Ventrice",
+        "licencia": "CC BY 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Lepidocaryum_tenue_imported_from_iNaturalist_photo_47565324_on_7_November_2023.jpg"
+      }
+    }
+  },
+  {
+    "orden": 12,
+    "codigo": "PC-012",
+    "nombreComun": "piassaba",
+    "otrosNombres": [],
+    "nombreCientifico": "Aphandra natalia",
+    "indicacion": "De regreso hacia la entrada, a la izquierda del camino principal.",
+    "lat": -3.8342469511754067,
+    "lon": -73.37410190094552,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 8,
+      "estado": "Adulta",
+      "fechaRegistro": "2026-11-25",
+      "observaciones": "Tronco cubierto por las bases fibrosas de hojas viejas.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "(Balslev & A.J.Hend.) Barfod",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de fibra distinta de la chambira. Muestra que fibra de palma no es una sola especie.",
+      "morfologia": "Palma de hasta unos 15 m con el tronco cubierto por las fibras de las bases de hojas viejas. Las hojas son pinnadas y erguidas.",
+      "habitat": "Bosques de la región.",
+      "cultivo": "Se propaga por semilla. Crece con sombra parcial y suelo húmedo.",
+      "curiosidades": "La fibra de la base de la hoja, llamada piassaba, es dura y se usa para escobas y cuerdas. Tiene uso comercial en la región.",
+      "usos": [
+        {
+          "categoria": "tradicional",
+          "descripcion": "Fibra de la base de la hoja, para escobas y cordelería, con uso comercial.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Brasil",
+        "Ecuador",
+        "Perú"
+      ],
+      "foto": {
+        "src": "/fotos/pc-012.jpg",
+        "srcPequena": "/fotos/pc-012-p.jpg",
+        "alt": "Semillas de piassaba (Aphandra natalia) sostenidas en las manos.",
+        "autor": "Alan Rockefeller",
+        "licencia": "CC BY 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Aphandra_natalia_imported_from_iNaturalist_photo_260071800_on_12_November_2023.jpg"
+      }
+    }
+  },
+  {
+    "orden": 13,
+    "codigo": "PC-013",
+    "nombreComun": "aguaje",
+    "otrosNombres": [],
+    "nombreCientifico": "Mauritia flexuosa",
+    "indicacion": "En el interior del circuito, junto a la caseta de información.",
+    "lat": -3.8334784159132007,
+    "lon": -73.37446209905447,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 11,
+      "estado": "Joven, aún sin frutos",
+      "fechaRegistro": "2026-11-26",
+      "observaciones": "Segundo aguaje del circuito: más joven y más bajo que el de la entrada.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "L.f.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera alta de los aguajales, reconocible por su copa redonda y sus frutos cubiertos de escamas. En Iquitos el fruto se come, se prepara en bebidas y helados, y se vende en el mercado.",
+      "morfologia": "Palma solitaria que puede superar los 30 m. Tronco liso y grueso, hojas en forma de abanico muy grandes y frutos ovalados cubiertos de escamas rojizas, con la pulpa de color amarillo anaranjado.",
+      "habitat": "Bosques inundables y aguajales de la Amazonía, abundante en Loreto.",
+      "cultivo": "Se propaga por semilla fresca. Pide suelos húmedos o encharcados y germina con lentitud.",
+      "curiosidades": "Hay palmeras macho y hembra: solo las hembras dan fruto. Por eso en los aguajales se cuidan las hembras al cosechar.",
+      "usos": [
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto, palmito y bebidas.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "tradicional",
+          "descripcion": "Fibras de la hoja joven para abanicos, canastos y soguilla.",
+          "parte": "hoja",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "construccion",
+          "descripcion": "Uso ocasional del tronco.",
+          "parte": "tronco",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Ecuador",
+        "Guayana Francesa",
+        "Guyana",
+        "Perú",
+        "Surinam",
+        "Trinidad y Tobago",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-001.jpg",
+        "srcPequena": "/fotos/pc-001-p.jpg",
+        "alt": "Aguaje (Mauritia flexuosa): palmera con frutos cubiertos de escamas rojizas.",
+        "autor": "Kristof Zyskowski & Yulia Bereshpolova",
+        "licencia": "CC BY 2.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:Arecaceae-_Mauritia_flexuosa_(buriti).jpg"
+      }
+    }
+  },
+  {
+    "orden": 14,
+    "codigo": "PC-014",
+    "nombreComun": "huasaí",
+    "otrosNombres": [
+      "chonta"
+    ],
+    "nombreCientifico": "Euterpe precatoria",
+    "indicacion": "Al lado del vivero pequeño, frente al estanque.",
+    "lat": -3.8332071681735984,
+    "lon": -73.37401185141827,
+    "coordenadaPlaceholder": true,
+    "ejemplo": true,
+    "individuo": {
+      "alturaM": 9,
+      "estado": "Joven",
+      "fechaRegistro": "2026-11-26",
+      "observaciones": "Segundo huasaí del circuito; sirve para comparar tamaños con el de la parada 3.",
+      "identificadoPor": "Equipo PALMCON"
+    },
+    "ficha": {
+      "autoridad": "Mart.",
+      "familia": "Arecaceae",
+      "distribucionFuente": "Plants of the World Online (WCVP), consulta del 2026-12-05.",
+      "conservacion": "Categoría de ejemplo. Se completa con la Lista Roja de la UICN cuando el equipo botánico valide la ficha.",
+      "resumen": "Palmera de fruto y palmito presentes en el mercado de Iquitos. El nombre local más usado es huasaí.",
+      "morfologia": "Palma solitaria de tronco delgado, de hasta unos 20 m. Las hojas forman una copa en plumero y el tallo termina en un cilindro verde liso. Los frutos son pequeños, redondos y de color morado oscuro.",
+      "habitat": "Bosques de la región, de amplia presencia.",
+      "cultivo": "Se siembra por semilla fresca. Prefiere sombra parcial y suelo con buen drenaje.",
+      "curiosidades": "Del fruto se saca una bebida espesa y oscura muy apreciada. Al palmito se le llama también cogollo.",
+      "usos": [
+        {
+          "categoria": "alimentario",
+          "descripcion": "Fruto y palmito.",
+          "parte": "fruto",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        },
+        {
+          "categoria": "construccion",
+          "descripcion": "Madera para paredes y cercos.",
+          "parte": "tronco",
+          "fuente": "Balslev, Grandez, Paniagua Zambrana, Møller y Hansen. 2008. Palmas (Arecaceae) útiles en los alrededores de Iquitos, Amazonía peruana. Revista Peruana de Biología 15(supl. 1): 121-132."
+        }
+      ],
+      "paises": [
+        "Bolivia",
+        "Brasil",
+        "Colombia",
+        "Ecuador",
+        "Guayana Francesa",
+        "Guyana",
+        "Perú",
+        "Surinam",
+        "Trinidad y Tobago",
+        "Venezuela"
+      ],
+      "foto": {
+        "src": "/fotos/pc-002.jpg",
+        "srcPequena": "/fotos/pc-002-p.jpg",
+        "alt": "Huasaí (Euterpe precatoria): inflorescencia y frutos aún verdes.",
+        "autor": "Vojtěch Zavadil",
+        "licencia": "CC BY-SA 4.0, vía Wikimedia Commons",
+        "origen": "https://commons.wikimedia.org/wiki/File:14020-Euterpe_precatoria-Washadi.jpg"
+      }
+    }
+  }
+]
