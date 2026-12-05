@@ -22,6 +22,7 @@ export function AdminResultsPage() {
   const r = t.admin.results;
   const [estado, setEstado] = useState<"carga" | "listo" | "error">("carga");
   const [datos, setDatos] = useState<Resumen | null>(null);
+  const [avisoDescarga, setAvisoDescarga] = useState("");
   usePageTitle(r.title);
 
   useEffect(() => {
@@ -42,9 +43,14 @@ export function AdminResultsPage() {
 
   async function descargar(tabla: "encuestas" | "eventos" | "paradas") {
     const formato = tabla === "paradas" ? "json" : "csv";
-    const respuesta = await pedirEquipo(`/admin/exportar?tabla=${tabla}&formato=${formato}`);
-    if (!respuesta.ok) return;
-    descargarBlob(await respuesta.blob(), `palmcon-${tabla}.${formato}`);
+    setAvisoDescarga("");
+    try {
+      const respuesta = await pedirEquipo(`/admin/exportar?tabla=${tabla}&formato=${formato}`);
+      if (!respuesta.ok) throw new Error(String(respuesta.status));
+      descargarBlob(await respuesta.blob(), `palmcon-${tabla}.${formato}`);
+    } catch {
+      setAvisoDescarga(r.downloadError);
+    }
   }
 
   return (
@@ -117,6 +123,7 @@ export function AdminResultsPage() {
 
           <h2 className="section-title">{r.downloadTitle}</h2>
           <p className="page-lead">{r.downloadBody}</p>
+          {datos.encuestas.total === 0 ? <p className="notice">{r.downloadNoSurveys}</p> : null}
           <div className="actions">
             {(["encuestas", "eventos", "paradas"] as const).map((tabla) => (
               <button key={tabla} type="button" className="button pill secondary" onClick={() => void descargar(tabla)}>
@@ -124,6 +131,11 @@ export function AdminResultsPage() {
               </button>
             ))}
           </div>
+          {avisoDescarga ? (
+            <p className="error" role="alert">
+              {avisoDescarga}
+            </p>
+          ) : null}
         </>
       ) : null}
     </div>

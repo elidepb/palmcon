@@ -167,14 +167,15 @@ export function resumen(db) {
 }
 
 const TABLAS_EXPORTABLES = {
-  encuestas: "SELECT id, creada_en, puntaje, perfil, aprendizaje, comentario, sesion_anonima FROM encuestas ORDER BY id",
-  eventos: "SELECT id, tipo, codigo, ocurrido_en, sesion_anonima FROM eventos_uso ORDER BY id",
-  paradas: "SELECT codigo, orden, estado, publicada, datos, editada_por, editada_en FROM paradas ORDER BY orden",
+  encuestas: { tabla: "encuestas", orden: "id", columnas: ["id", "creada_en", "puntaje", "perfil", "aprendizaje", "comentario", "sesion_anonima"] },
+  eventos: { tabla: "eventos_uso", orden: "id", columnas: ["id", "tipo", "codigo", "ocurrido_en", "sesion_anonima"] },
+  paradas: { tabla: "paradas", orden: "orden", columnas: ["codigo", "orden", "estado", "publicada", "datos", "editada_por", "editada_en"] },
 };
 
-/** Filas completas de una tabla, para exportar como evidencia del piloto. */
-export function exportar(db, tabla) {
-  const sql = TABLAS_EXPORTABLES[tabla];
-  if (!sql) return null;
-  return db.prepare(sql).all().map((fila) => ({ ...fila }));
+/** Columnas y filas de una tabla, para exportar como evidencia del piloto. */
+export function exportar(db, nombre) {
+  if (!Object.hasOwn(TABLAS_EXPORTABLES, nombre)) return null;
+  const { tabla, orden, columnas } = TABLAS_EXPORTABLES[nombre];
+  const filas = db.prepare(`SELECT ${columnas.join(", ")} FROM ${tabla} ORDER BY ${orden}`).all();
+  return { columnas, filas: filas.map((fila) => ({ ...fila })) };
 }

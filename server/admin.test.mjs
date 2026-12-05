@@ -236,3 +236,24 @@ test("un código borrado no se reutiliza ni lo revive la semilla", () => {
   assert.equal(leerParada(despues, "PC-003"), null);
   despues.close();
 });
+
+test("el CSV de encuestas trae títulos aunque no haya respuestas y se abre bien en Excel", async () => {
+  const admin = (await api("/api/sesion", { metodo: "POST", cuerpo: { usuario: "admin", clave: CLAVE_MAESTRA } })).datos.token;
+  const bajar = async () => {
+    const respuesta = await fetch(`${base}/api/admin/exportar?tabla=encuestas&formato=csv`, { headers: { Authorization: `Bearer ${admin}` } });
+    assert.equal(respuesta.status, 200);
+    return Buffer.from(await respuesta.arrayBuffer()).toString("utf8");
+  };
+  const titulos = '\uFEFF"id";"creada_en";"puntaje";"perfil";"aprendizaje";"comentario";"sesion_anonima"';
+  assert.equal(await bajar(), titulos);
+
+  await api("/api/encuestas", {
+    metodo: "POST",
+    cuerpo: { puntaje: 5, perfil: "visitante", aprendizaje: "mucho", comentario: '=1+1; con "comillas"', sesion_anonima: "s-csv" },
+  });
+  const lineas = (await bajar()).split(String.fromCharCode(13, 10));
+  assert.equal(lineas.length, 2);
+  assert.equal(lineas[0], titulos);
+  // El punto y coma queda dentro de la celda y un comentario público no se ejecuta como fórmula.
+  assert.ok(lineas[1].includes(`;"5";"visitante";"mucho";"'=1+1; con ""comillas""";"s-csv"`), lineas[1]);
+});

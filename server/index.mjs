@@ -151,6 +151,20 @@ function validarEncuesta(cuerpo) {
   };
 }
 
+/**
+ * CSV para Excel en español: separado por punto y coma, con BOM para las tildes y con los títulos
+ * aunque no haya filas. Un texto que empiece como fórmula se guarda como texto (los comentarios son públicos).
+ */
+function aCsv({ columnas, filas }) {
+  const celda = (valor) => {
+    let texto = String(valor ?? "");
+    if (typeof valor === "string" && /^[=+\-@\t\r]/.test(texto)) texto = `'${texto}`;
+    return `"${texto.replaceAll('"', '""')}"`;
+  };
+  const lineas = [columnas.map(celda).join(";"), ...filas.map((fila) => columnas.map((c) => celda(fila[c])).join(";"))];
+  return "\uFEFF" + lineas.join("\r\n");
+}
+
 function mismoToken(recibido, esperado) {
   const a = createHash("sha256").update(recibido).digest();
   const b = createHash("sha256").update(esperado).digest();
@@ -245,16 +259,13 @@ export function crearServidor({ db, dist, adminToken = "", confiarProxy = false,
 
     if (req.method === "GET" && ruta === "/api/admin/exportar") {
       soloAdministrador();
-      const filas = exportar(db, consulta.get("tabla") ?? "");
-      if (!filas) return responderJson(res, 400, { error: "Tabla no válida" });
+      const datos = exportar(db, consulta.get("tabla") ?? "");
+      if (!datos) return responderJson(res, 400, { error: "Tabla no válida" });
       if (consulta.get("formato") === "csv") {
-        const cabecera = filas.length > 0 ? Object.keys(filas[0]) : [];
-        const celda = (valor) => `"${String(valor ?? "").replaceAll('"', '""')}"`;
-        const csv = [cabecera.map(celda).join(","), ...filas.map((fila) => cabecera.map((c) => celda(fila[c])).join(","))].join("\r\n");
         res.writeHead(200, cabeceras({ "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" }));
-        return res.end("\uFEFF" + csv);
+        return res.end(aCsv(datos));
       }
-      return responderJson(res, 200, filas);
+      return responderJson(res, 200, datos.filas);
     }
 
     if (ruta === "/api/admin/paradas") {

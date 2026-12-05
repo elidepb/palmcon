@@ -11,7 +11,10 @@ npm run build:piloto
 
 tar -czf - --exclude='server/datos' dist server package.json deploy \
   | ssh -p "$PUERTO" "$DESTINO" 'set -e
-      rm -rf /opt/palmcon/dist
+      # Los archivos de la versión anterior se conservan 30 días: una pestaña ya abierta todavía los pide.
+      mkdir -p /opt/palmcon/dist/assets
+      find /opt/palmcon/dist -mindepth 1 -maxdepth 1 ! -name assets -exec rm -rf {} +
+      find /opt/palmcon/dist/assets -type f -mtime +30 -delete
       tar -xzf - -C /opt/palmcon
       chown -R palmcon:palmcon /opt/palmcon/dist /opt/palmcon/server /opt/palmcon/deploy /opt/palmcon/package.json
       install -d -o palmcon -g palmcon /opt/palmcon/server/datos

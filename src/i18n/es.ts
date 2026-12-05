@@ -383,6 +383,8 @@ export const es = {
       downloadTitle: "Descargar datos",
       downloadBody: "Para anexar como evidencia. Se abren en Excel. Solo administradores.",
       downloads: { encuestas: "Encuestas (CSV)", eventos: "Uso (CSV)", paradas: "Paradas (JSON)" },
+      downloadNoSurveys: "Todavía no hay encuestas respondidas: ese archivo saldrá solo con los títulos de las columnas.",
+      downloadError: "No se pudo descargar el archivo. Revisa la conexión y prueba otra vez.",
       learn: { mucho: "Mucho", algo: "Algo", nada: "Nada nuevo", "sin dato": "Sin respuesta" },
       profile: { estudiante: "Estudiantes", visitante: "Visitantes", "sin dato": "Sin dato" },
       back: "Volver a Administración",
@@ -413,6 +415,11 @@ export const es = {
       previewAlt: "Vista previa de la placa de",
       back: "Volver a Administración",
     },
+  },
+  crash: {
+    title: "Algo no cargó bien",
+    body: "Puede que haya una versión nueva o que se haya cortado la señal. Recarga la página para continuar.",
+    reload: "Recargar",
   },
   notFound: {
     title: "No encontramos esta página",

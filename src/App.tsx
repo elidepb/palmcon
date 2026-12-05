@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AccesoEquipo } from "./components/AccesoEquipo";
 import { Layout } from "./components/Layout";
+import { PaginaDeError } from "./components/PaginaDeError";
 import { t } from "./i18n";
 import { AdminFichaPage } from "./pages/AdminFichaPage";
 import { AdminFichasPage } from "./pages/AdminFichasPage";
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+    errorElement: <PaginaDeError />,
     children: [
       { index: true, element: <HomePage /> },
       { path: "mapa", element: <MapPage /> },
