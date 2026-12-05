@@ -1,2 +1,64 @@
-# palmcon
-Fichas de palmeras y circuitos con códigos QR, sin instalación.
+# PALMCON
+
+Aplicación web del circuito piloto: fichas de palmeras, mapa y códigos QR, sin instalación.
+
+Esta primera base deja las rutas, el diccionario en español y la dirección estable que van a llevar las placas. El mapa, el panel y la encuesta todavía son el lugar donde van a vivir esas pantallas.
+
+## Requisitos
+
+- Node.js 22 o superior
+
+## Entorno local
+
+```bash
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173`.
+
+Las variables públicas están en `.env`. Si creas un proyecto en Supabase, copia la URL y la clave anónima a `.env.local` (no se versiona) y reinicia el servidor. La plantilla está en `.env.example`.
+
+La app pública arranca aunque Supabase todavía no esté conectado. En Administración se indica si este entorno ya tiene base de datos.
+
+## Entorno piloto
+
+```bash
+cp .env.piloto.example .env.piloto
+npm run dev:piloto
+```
+
+`.env.piloto` no se versiona. El dominio de las placas se define solo con `VITE_PUBLIC_BASE_URL`. Cambiarlo más adelante no cambia los códigos `PC-001`, `PC-002`, etc.: se regeneran los QR con la nueva base.
+
+`npm run build:piloto` genera el sitio con esas variables.
+
+## Direcciones reservadas
+
+| Ruta | Uso |
+|---|---|
+| `/` | Inicio y los tres pasos del recorrido |
+| `/mapa` | Mapa del circuito |
+| `/especies` | Lista y búsqueda |
+| `/i/PC-001` | Ficha del individuo. Es la URL del QR |
+| `/encuesta` | Satisfacción del piloto |
+| `/admin` | Equipo de contenido y sistemas |
+
+La dirección de un QR se arma así: `{VITE_PUBLIC_BASE_URL}/i/{código}`.
+
+## Supabase
+
+Hace falta una cuenta de Supabase para crear el proyecto del piloto. En el panel del proyecto copia la URL y la clave `anon` a `.env.local`. No uses la clave de servicio en esta app: el navegador solo debe recibir la clave anónima.
+
+## PWA
+
+El build de producción incluye el manifiesto y un service worker que guarda la cáscara de la aplicación. La caché de fichas y del circuito, para cuando falle la señal en el vivero, queda para una etapa posterior.
+
+## Scripts
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Desarrollo local |
+| `npm run dev:piloto` | Desarrollo con `.env.piloto` |
+| `npm run build` | Compila el entorno local |
+| `npm run build:piloto` | Compila el entorno piloto |
+| `npm run preview` | Sirve el último build |
