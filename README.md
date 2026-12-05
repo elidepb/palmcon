@@ -2,7 +2,7 @@
 
 Aplicación web del circuito piloto: fichas de palmeras, mapa y códigos QR, sin instalación.
 
-El inicio explica cómo recorrer el circuito. Comenzar abre las paradas en orden, y Especies permite buscar por nombre si el QR no se lee. El mapa de pines, la ficha completa, el panel y la encuesta siguen en etapas posteriores. Sin una base conectada se muestra la lista de trabajo del piloto; con Supabase, solo las fichas publicadas.
+El inicio explica cómo recorrer el circuito. Comenzar abre las paradas en orden, Especies permite buscar por nombre si el QR no se lee, y cada código abre su ficha. El mapa de pines, el panel y la encuesta siguen en etapas posteriores. Sin una base conectada se muestra el borrador del piloto; con Supabase, solo las fichas publicadas.
 
 ## Requisitos
 

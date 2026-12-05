@@ -47,8 +47,14 @@ export function SpeciesPage() {
           <ul className="stops">
             {especies.map((especie) => (
               <li key={especie.nombreCientifico}>
-                <Link to={`/i/${encodeURIComponent(especie.codigo)}`}>
+                <Link
+                  className={especie.fotoPequena ? "with-thumb" : undefined}
+                  to={`/i/${encodeURIComponent(especie.codigo)}`}
+                >
                   <span className="num">{especie.orden}</span>
+                  {especie.fotoPequena ? (
+                    <img className="thumb" src={especie.fotoPequena} alt="" width={48} height={48} />
+                  ) : null}
                   <span>
                     <strong>{especie.nombreComun}</strong>
                     <span className="latin">{especie.nombreCientifico}</span>

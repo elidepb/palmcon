@@ -304,6 +304,91 @@ h2 {
   gap: 0.75rem;
 }
 
+.stops li {
+  scroll-margin-top: 1rem;
+}
+
+.stops a.with-thumb {
+  grid-template-columns: 3rem 3rem 1fr;
+}
+
+.thumb {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  background: var(--green);
+}
+
+.photo {
+  margin: 0 0 1.25rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border-radius: 0.85rem;
+  background: var(--green);
+}
+
+.photo figcaption,
+.binomial {
+  color: var(--ink);
+}
+
+.photo figcaption {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+}
+
+.binomial {
+  font-size: 1.25rem;
+}
+
+.binomial i {
+  font-style: italic;
+}
+
+.ficha-sections {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.ficha-sections details {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 0.35rem 1rem 0.85rem;
+}
+
+.ficha-sections summary {
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ficha-sections details p {
+  margin-top: 0.35rem;
+}
+
+.countries,
+.uses {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+
+.uses strong {
+  display: block;
+  color: var(--green);
+}
+
 .stops a {
   min-height: 3rem;
   display: grid;

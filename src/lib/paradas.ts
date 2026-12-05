@@ -1,3 +1,33 @@
+export type UsoFicha = {
+  categoria: string;
+  descripcion: string;
+  parte: string;
+  fuente: string;
+};
+
+export type FotoFicha = {
+  src: string;
+  srcPequena: string;
+  alt: string;
+  autor: string;
+  licencia: string;
+};
+
+export type ContenidoFicha = {
+  autoridad: string;
+  familia: string;
+  resumen: string;
+  paises: string[];
+  distribucionFuente?: string;
+  morfologia?: string;
+  habitat?: string;
+  usos: UsoFicha[];
+  conservacion?: string;
+  cultivo?: string;
+  curiosidades?: string;
+  foto?: FotoFicha;
+};
+
 export type Parada = {
   orden: number;
   codigo: string;
@@ -5,6 +35,7 @@ export type Parada = {
   otrosNombres: string[];
   nombreCientifico: string;
   indicacion: string;
+  ficha?: ContenidoFicha;
 };
 
 export type Especie = {
@@ -12,6 +43,7 @@ export type Especie = {
   nombreComun: string;
   nombreCientifico: string;
   orden: number;
+  fotoPequena?: string;
 };
 
 export function normalizar(texto: string) {
@@ -57,6 +89,7 @@ export function especiesDe(paradas: Parada[], consulta: string): Especie[] {
       nombreComun: elegida.nombreComun,
       nombreCientifico: elegida.nombreCientifico,
       orden: Math.min(...grupo.map((parada) => parada.orden)),
+      fotoPequena: elegida.ficha?.foto?.srcPequena,
     });
   }
 
