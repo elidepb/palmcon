@@ -2,7 +2,7 @@
 
 Aplicación web del circuito piloto: fichas de palmeras, mapa y códigos QR, sin instalación.
 
-Esta primera base deja las rutas, el diccionario en español y la dirección estable que van a llevar las placas. El mapa, el panel y la encuesta todavía son el lugar donde van a vivir esas pantallas.
+El inicio explica cómo recorrer el circuito. Comenzar abre las paradas en orden, y Especies permite buscar por nombre si el QR no se lee. El mapa de pines, la ficha completa, el panel y la encuesta siguen en etapas posteriores. Sin una base conectada se muestra la lista de trabajo del piloto; con Supabase, solo las fichas publicadas.
 
 ## Requisitos
 
