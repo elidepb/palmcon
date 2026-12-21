@@ -43,7 +43,7 @@ Respuestas del equipo sobre el bloque **[DECIDIR]** del spec, más lo que hace f
 | Tema | Decisión para desarrollar |
 |---|---|
 | Lugar del piloto | Vivero llamado Arboretum, Facultad de Ciencias Forestales, UNAP, Iquitos. Hay que confirmar en campo si coincide con el Arboretum El Huayo del CIEFOR Puerto Almendras, que es la colección documentada de esa facultad |
-| Arquitectura | Completa: PWA en React, API y datos en Supabase, mapas MapLibre GL + OpenStreetMap. No se hace la ruta de sitio estático |
+| Arquitectura | Completa: PWA en React, servidor propio en Node con SQLite en el VPS, mapas MapLibre GL + OpenStreetMap. No se hace la ruta de sitio estático |
 | Modelo | `Taxon` genérico (grupo `palmera` en el MVP) e institución → circuito → paradas → individuos. El MVP opera con una sola institución y no la muestra al público |
 | Idioma | Español en pantalla. Los textos de interfaz viven en un diccionario para poder traducir después |
 | Taxonomía del prototipo | Plants of the World Online (POWO / World Checklist) como fuente de nombre aceptado. Los usos y nombres locales de la semilla salen de Balslev et al. 2008 y se marcan como borrador hasta que Ciencias Forestales los confirme |
@@ -85,10 +85,10 @@ Fuera de todas las fases: audioguías, otros idiomas con contenido traducido, re
 **Stack.**
 
 - Front público y admin en una sola app **React + TypeScript** (Vite), enrutable y preparada como PWA.
-- **Supabase**: PostgreSQL, autenticación de editores y almacenamiento de fotos.
+- **Servidor propio** (Node, sin dependencias) con **SQLite**: entrega la web y la API (circuito, encuestas, eventos). No se usa Supabase: no corre en el VPS del proyecto.
 - **MapLibre GL** con teselas de OpenStreetMap para el circuito y el mapa de distribución.
 - Generación de QR y de PDF en la app de administración.
-- El front se sirve luego en un VPS propio con HTTPS. La base sigue en el plan gratuito de Supabase durante el piloto.
+- Todo se sirve desde el VPS propio con HTTPS (Caddy). La base es un archivo y se respalda copiándolo.
 
 **Entregables.**
 
@@ -97,7 +97,7 @@ Fuera de todas las fases: audioguías, otros idiomas con contenido traducido, re
 - `PUBLIC_BASE_URL` como único origen de las URL de QR.
 - Diccionario de interfaz en español (`es`), sin cadenas sueltas en los componentes.
 - Tema móvil primero (360 px): contraste legible al sol, tipo de letra que el sistema pueda agrandar, áreas de toque amplias.
-- Proyecto Supabase creado y claves fuera del repositorio.
+- VPS con Node 22.18 o superior, dominio apuntando a su IP y la clave `ADMIN_TOKEN` fuera del repositorio.
 
 **Criterios de aceptación.**
 
@@ -140,7 +140,7 @@ Usuario                (editor, administrador)
 **Reglas de datos.**
 
 - El público solo puede leer fichas `publicada` e individuos cuya ficha esté publicada.
-- Editor y administrador entran por Supabase Auth. El visitante no tiene usuario.
+- Editor y administrador entran con usuario y contraseña propios del servidor (por hacer). El visitante no tiene usuario.
 - Borrar una ficha publicada no está permitido; se devuelve a borrador.
 - El código del individuo no se reutiliza. Es la identidad del QR impreso.
 - País y región de distribución se cargan desde POWO. Si el polígono todavía no existe, la ficha muestra la lista de países y oculta el mapa de distribución.
@@ -245,7 +245,7 @@ Desde la ficha, “Siguiente parada” abre el siguiente individuo publicado del
 
 **Acceso.**
 
-- Login de correo y contraseña (Supabase).
+- Login de correo y contraseña en el servidor propio (por hacer).
 - Rol **editor:** crea y edita fichas, individuos, fotos, usos, distribución y paradas; pasa una ficha de borrador a *en revisión*.
 - Rol **administrador:** todo lo del editor, más usuarios, publicar o devolver una ficha, armar el circuito y ver el tablero (fase 7).
 - Quien no tiene rol no entra al panel. El enlace de admin no aparece en el recorrido público.
@@ -353,7 +353,7 @@ Se ofrece al cerrar el recorrido y también desde cualquier ficha (“Calificar 
 **Despliegue.**
 
 - Front en el VPS, HTTPS obligatorio, dominio cuando el equipo lo elija.
-- Supabase en el plan gratuito del piloto, con respaldo periódico de la base (volcado programado hacia el VPS o hacia el almacenamiento del propio proyecto).
+- Respaldo diario de `palmcon.sqlite` con `server/respaldo.mjs` (14 copias) y una copia fuera del VPS.
 - Usuarios reales: al menos un editor y un administrador. Sin contraseñas en el repositorio.
 - `PUBLIC_BASE_URL` apuntando al dominio que irán a tener las placas. Recién entonces se generan los PDF definitivos.
 
@@ -483,3 +483,33 @@ El resto de la redacción lo ajusta Ciencias Forestales. Esto alcanza para desar
 Aguaje → aguajillo (comparar dos palmeras de zonas húmedas) → huasaí → ungurahui → pijuayo → chambira → yarina → huacrapona → cashapona (raíces zanco) → shapaja → irapay → piassaba.
 
 Ese orden se carga en el circuito y el admin puede cambiarlo cuando se conozca el sendero real.
+
+---
+
+## Estado de avance (2026-12-05)
+
+| Fase | Estado | Notas |
+|---|---|---|
+| 0 a 3 | Hechas | Base, datos, ficha, inicio, lista y recorrido |
+| 4 Mapa | Hecha | MapLibre + OpenStreetMap. Pines numerados con visitado/pendiente (marca ✓ además del color), botón "¿Dónde estoy?" (la ubicación no sale del teléfono), tarjeta con distancia e indicación de acceso cuando la precisión es peor que 15 m o no se midió. Con coordenada de desarrollo no se muestra distancia |
+| 5 Administración | Hecha | Login con roles editor y administrador, editor de fichas, estados borrador / revisión / publicada, foto propia, posición en mapa o GPS, orden de paradas y usuarios. Falta probar la foto desde un celular real |
+| 6 QR imprimible | Hecha | `/admin/qr`: placa de 80 × 105 mm a 300 ppp (QR nivel Q de ~6 cm, código, nombre común, frase), PNG, PDF por placa y planilla A4 de 3 × 3 con marcas de corte |
+| 7 Encuesta y evidencia | Hecha | Encuesta de 4 preguntas, sesión anónima, un envío por teléfono, eventos `escaneo` y `vista_de_mapa`, cola local, resultados en `/admin/resultados` y exportación CSV/JSON |
+| 8 PWA con poca señal | Hecha en la app, sin verificar el service worker | Copia local del circuito, teselas y fotos por caché de ejecución, aviso de modo sin señal |
+| 9 Despliegue | Piloto en línea | VPS propio con nginx y HTTPS. Falta dominio propio antes de imprimir placas y respaldo programado |
+
+### Decisiones tomadas en esta etapa
+
+- **La app nunca queda en blanco.** Parte de la última copia guardada (o del borrador) y reemplaza por lo publicado cuando el servidor responde.
+- **El worker de MapLibre se empaqueta explícitamente** (`?worker&url`). En desarrollo funcionaba sin eso, pero en el build de producción el mapa no cargaba.
+- **Precarga (fase 8):** se guardan los textos de todas las fichas (copia local) y las fotos solo de las fichas que el visitante abre. La precarga de las 12 fotos principales queda descartada hasta conocer el peso de las fotos reales.
+- **Teselas:** solo se guardan las que el visitante llegó a ver, porque la política de OpenStreetMap no permite descargas masivas.
+- **Encuesta:** las preguntas 3 y 4 se guardan unidas en la columna `comentario` ("Quedó claro: … / Mejorar: …").
+- **Sin base conectada** la encuesta se muestra pero declara que no guarda la respuesta.
+
+### Cómo se probó
+
+- Recorrido completo, encuesta, cola, y la API real (salud, circuito con ETag, eventos, encuestas, límites, token de administración, rutas fuera de `dist/`) contra el servidor propio, en el navegador a 390 px.
+- QR de las placas: se decodificaron con jsQR, también con un parche gris sobre el código.
+- Migraciones y semilla: en Postgres embebido (PGlite), incluida la comprobación de la fase 1 y las restricciones nuevas.
+- **No probado:** el service worker (el navegador integrado no lo registra), el despliegue en un VPS real, Safari iOS y Android reales, y la impresión física.

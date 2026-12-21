@@ -7,3 +7,10 @@ dist
 .env.local
 .env.piloto
 .env.*.local
+
+# Base de datos y secretos del servidor
+server/datos/
+/deploy/.env.despliegue
+
+# Caché de TypeScript
+*.tsbuildinfo
