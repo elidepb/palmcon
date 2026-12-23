@@ -74,6 +74,18 @@ export const IcoCheck = (p: Props) => (
   </Icono>
 );
 
+export const IcoExpandir = (p: Props) => (
+  <Icono {...p}>
+    <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M21 15v6h-6" />
+  </Icono>
+);
+
+export const IcoComprimir = (p: Props) => (
+  <Icono {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Icono>
+);
+
 export const IcoMarcador = ({ llena, className }: Props & { llena: boolean }) => (
   <svg
     className={className ? `ico ${className}` : "ico"}

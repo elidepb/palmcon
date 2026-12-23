@@ -53,10 +53,20 @@ export default defineConfig({
         // La API y las fotos subidas por el equipo nunca se reemplazan por la página de la app.
         navigateFallbackDenylist: [/^\/api\//, /^\/subidas\//],
         // La generación de PDF es de administración: no pesa en la primera visita del público.
-        globIgnores: ["**/assets/{jspdf,html2canvas,purify,index.es}*.js"],
+        globIgnores: ["**/assets/{jspdf,html2canvas,purify,index.es,escena3d,Escena}*.js", "**/modelos/**"],
         // El chunk del mapa pesa más de 2 MiB, el tope por defecto del precaché.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
+          {
+            // Modelos 3D: no entran al precaché; tope para no llenar el teléfono.
+            urlPattern: ({ url }) => /\/modelos\/[^/]+\.glb$/i.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "palmcon-modelos",
+              expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             // Teselas del mapa: solo se guardan las zonas que el visitante llegó a ver
             // (la política de uso de OpenStreetMap no permite descargas masivas).

@@ -43,6 +43,8 @@ const TIPOS = {
   ".woff2": "font/woff2",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".glb": "model/gltf-binary",
+  ".gltf": "model/gltf+json",
 };
 const COMPRIMIBLES = new Set([".html", ".js", ".css", ".json", ".webmanifest", ".svg", ".txt"]);
 const SIN_CACHE = new Set(["/index.html", "/sw.js", "/registerSW.js", "/manifest.webmanifest"]);
