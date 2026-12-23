@@ -150,6 +150,9 @@ export function MapPage() {
           </p>
         ) : null}
       </header>
+      <p className="page-lead">
+        <Link to="/recorrido-3d">{t.map.scene}</Link>
+      </p>
       {circuito.estado === "cargando" ? <p className="page-msg">{t.map.loading}</p> : null}
       {circuito.estado === "error" ? <p className="page-msg">{t.map.error}</p> : null}
       {circuito.estado === "vacio" ? <p className="page-msg">{t.map.empty}</p> : null}

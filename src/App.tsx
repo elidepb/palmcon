@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AccesoEquipo } from "./components/AccesoEquipo";
 import { Layout } from "./components/Layout";
@@ -17,6 +18,8 @@ import { SpeciesPage } from "./pages/SpeciesPage";
 import { StatusPage } from "./pages/StatusPage";
 import { SurveyPage } from "./pages/SurveyPage";
 
+const Recorrido3dPage = lazy(() => import("./pages/Recorrido3dPage"));
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -25,6 +28,14 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "mapa", element: <MapPage /> },
+      {
+        path: "recorrido-3d",
+        element: (
+          <Suspense fallback={<p className="page-msg">{t.recorrido3d.loading}</p>}>
+            <Recorrido3dPage />
+          </Suspense>
+        ),
+      },
       { path: "especies", element: <SpeciesPage /> },
       { path: "i/:codigo", element: <IndividualPage /> },
       { path: "fin", element: <FinPage /> },

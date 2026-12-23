@@ -1,0 +1,20 @@
+{
+  "pinnada": {
+    "archivo": "palmera.glb",
+    "autor": "Mint",
+    "licencia": "CC0 1.0",
+    "origen": "https://mint.gg/free-3d-models/coconut-palm-tree"
+  },
+  "abanico": {
+    "archivo": "palmera-abanico.glb",
+    "autor": "Mint",
+    "licencia": "CC0 1.0",
+    "origen": "https://mint.gg/free-3d-models/sabal-palmetto-tree"
+  },
+  "cesped": {
+    "archivo": "cesped.jpg",
+    "autor": "ambientCG",
+    "licencia": "CC0 1.0",
+    "origen": "https://ambientcg.com/a/Grass004"
+  }
+}

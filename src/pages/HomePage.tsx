@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { EstadoRed } from "../components/EstadoRed";
 import {
   IcoChevron,
+  IcoGlobo,
   IcoHoja,
   IcoMapa,
   IcoPin,
@@ -77,6 +78,13 @@ export function HomePage() {
               <IcoHoja />
             </span>
             <span>{t.home.speciesCard}</span>
+            <IcoChevron className="tile-go" />
+          </Link>
+          <Link className="tile tile-ancho" to="/recorrido-3d">
+            <span className="tile-ico">
+              <IcoGlobo />
+            </span>
+            <span>{t.home.sceneCard}</span>
             <IcoChevron className="tile-go" />
           </Link>
         </section>
